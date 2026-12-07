@@ -1,0 +1,18 @@
+{
+  "theme": "pixel-stockholm",
+  "previewBackground": "assets/pixel-stockholm-bg.jpg",
+  "previewSource": "assets/pixel-stockholm-preview.png",
+  "canvas": {
+    "width": 800,
+    "height": 1280
+  },
+  "animation": {
+    "layer": "cat-tail",
+    "asset": "assets/cat-tail-sprite.png",
+    "frames": 6,
+    "playback": [1, 2, 3, 4, 5, 6, 5, 4, 3, 2],
+    "frameDurationMs": 140
+  },
+  "status": "preview-ready",
+  "deviceWrite": "not-executed"
+}

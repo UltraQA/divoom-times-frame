@@ -1,0 +1,50 @@
+{
+  "status": "draft-only",
+  "deviceWrite": "not-executed",
+  "target": {
+    "host": "192.168.0.74",
+    "port": 9000,
+    "model": "timesframe",
+    "canvas": "800x1280"
+  },
+  "mcpCall": {
+    "tool": "watchface_create_local_clock",
+    "arguments": {
+      "imagePath": "themes/pixel-stockholm/assets/pixel-stockholm-widget-bg.jpg",
+      "metadata": {
+        "ClockName": "Pixel Stockholm Widgets",
+        "DialAssets": "image",
+        "ItemIdList": [
+          "time_main",
+          "date_main",
+          "network_data",
+          "nas_data",
+          "stocks_data",
+          "fx_crypto_data",
+          "market_summary_data"
+        ],
+        "ItemList": [
+          { "item_id": "time_main", "disp": 4, "font": 24, "size": 96, "x": 70, "y": 125, "w": 660, "h": 125, "alig": 3, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#F5F7FA", "color_2": "#000000" },
+          { "item_id": "date_main", "disp": 53, "font": 26, "size": 30, "x": 70, "y": 250, "w": 660, "h": 48, "alig": 3, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#CBD4E3", "color_2": "#000000" },
+          { "item_id": "network_data", "disp": 154, "font": 24, "size": 22, "x": 145, "y": 24, "w": 330, "h": 62, "alig": 4, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#F5F7FA", "color_2": "#000000" },
+          { "item_id": "nas_data", "disp": 155, "font": 24, "size": 20, "x": 500, "y": 24, "w": 255, "h": 62, "alig": 4, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#73E6A1", "color_2": "#000000" },
+          { "item_id": "stocks_data", "disp": 155, "font": 24, "size": 20, "x": 45, "y": 485, "w": 315, "h": 260, "alig": 4, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#F5F7FA", "color_2": "#000000" },
+          { "item_id": "fx_crypto_data", "disp": 155, "font": 24, "size": 20, "x": 430, "y": 485, "w": 315, "h": 260, "alig": 4, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#F5F7FA", "color_2": "#000000" },
+          { "item_id": "market_summary_data", "disp": 155, "font": 24, "size": 20, "x": 45, "y": 965, "w": 710, "h": 150, "alig": 4, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#F5F7FA", "color_2": "#000000" }
+        ]
+      }
+    }
+  },
+  "dataBinding": {
+    "network": "config.widgets.network",
+    "nas": "stub",
+    "stocks": "stub",
+    "fxCrypto": "ECB + CoinGecko",
+    "marketSummary": "stub"
+  },
+  "preconditions": [
+    "Validate how disp 154/155 receive arbitrary text on Times Frame before device write",
+    "Read current local clock first",
+    "Do not select the new clock automatically"
+  ]
+}

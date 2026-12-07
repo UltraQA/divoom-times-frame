@@ -1,0 +1,70 @@
+{
+  "display": {
+    "timezone": "Europe/Stockholm",
+    "timeFormat": "24h",
+    "dateFormat": "ddd, MMM DD, YYYY",
+    "currency": "SEK"
+  },
+  "background": "themes/pixel-stockholm/assets/pixel-stockholm-widget-bg.jpg",
+  "refreshSeconds": {
+    "network": 10,
+    "nas": 3600,
+    "stocks": 18000,
+    "fxCrypto": 300,
+    "marketSummary": 18000
+  },
+  "network": {
+    "interface": "ethernet",
+    "metrics": ["download", "upload"]
+  },
+  "nas": {
+    "webUi": "http://192.168.0.73:9999/desktop/",
+    "metrics": ["online", "storageUsed", "storageAvailable"],
+    "connection": "stub",
+    "values": {
+      "online": "ONLINE",
+      "storageUsed": "—",
+      "storageAvailable": "—"
+    }
+  },
+  "stocks": [
+    { "symbol": "NVDA", "name": "NVIDIA" },
+    { "symbol": "VOLV.B", "exchange": "XSTO", "name": "Volvo B" },
+    { "symbol": "SAAB.B", "exchange": "XSTO", "name": "Saab B" },
+    { "symbol": "INVE.A", "exchange": "XSTO", "name": "Investor A" }
+  ],
+  "fxCrypto": [
+    { "symbol": "EUR/SEK", "kind": "fx" },
+    { "symbol": "BTC/USD", "kind": "crypto" },
+    { "symbol": "ETH/USD", "kind": "crypto" },
+    { "symbol": "EUR/USD", "kind": "fx" }
+  ],
+  "marketSummary": [
+    { "symbol": "OMXS30", "lookup": "OMX Stockholm 30", "name": "OMX Stockholm 30" },
+    { "symbol": "SPX", "lookup": "S&P 500", "name": "S&P 500" },
+    { "symbol": "IXIC", "lookup": "NASDAQ Composite", "name": "NASDAQ Composite" }
+  ],
+  "dataSources": {
+    "fx": {
+      "provider": "ECB Data API",
+      "base": "EUR",
+      "requiresApiKey": false
+    },
+    "crypto": {
+      "provider": "CoinGecko public API",
+      "requiresApiKey": false
+    },
+    "stocks": {
+      "provider": "Twelve Data quote",
+      "requiresApiKey": true,
+      "envKey": "TWELVE_DATA_API_KEY"
+    },
+    "indices": {
+      "provider": "Twelve Data quote",
+      "requiresApiKey": true,
+      "envKey": "TWELVE_DATA_API_KEY"
+    }
+  },
+  "status": "configuration-only",
+  "deviceWrite": "not-executed"
+}

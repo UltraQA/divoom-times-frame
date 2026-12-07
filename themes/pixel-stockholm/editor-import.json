@@ -1,0 +1,28 @@
+{
+  "ClockId": 0,
+  "NameCn": "Pixel Stockholm",
+  "NameEn": "Pixel Stockholm",
+  "ItemIdList": ["stockholm_cat_animation"],
+  "ItemList": [
+    {
+      "item_id": "stockholm_cat_animation",
+      "disp": 67,
+      "font": 6,
+      "size": 0,
+      "x": 566,
+      "y": 250,
+      "w": 76,
+      "h": 96,
+      "alig": 3,
+      "sep": 0,
+      "angle": 0,
+      "hier": 1,
+      "transp": 100,
+      "animation": 0,
+      "image_id": 0,
+      "image_addr": "cat-tail-animation.webp",
+      "color_1": "#FFFFFF",
+      "color_2": "#000000"
+    }
+  ]
+}

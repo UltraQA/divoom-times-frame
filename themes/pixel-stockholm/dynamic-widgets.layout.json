@@ -1,0 +1,14 @@
+{
+  "canvas": { "width": 800, "height": 1280 },
+  "background": "assets/pixel-stockholm-widget-bg.jpg",
+  "slots": {
+    "network": { "x": 145, "y": 24, "w": 330, "h": 62, "refreshSeconds": 10 },
+    "nas": { "x": 500, "y": 24, "w": 255, "h": 62, "refreshSeconds": 3600 },
+    "time": { "x": 70, "y": 125, "w": 660, "h": 125, "refreshSeconds": 1 },
+    "date": { "x": 70, "y": 250, "w": 660, "h": 48, "refreshSeconds": 60 },
+    "stocks": { "x": 28, "y": 410, "w": 360, "h": 365, "refreshSeconds": 300, "rows": 4 },
+    "fxCrypto": { "x": 412, "y": 410, "w": 360, "h": 365, "refreshSeconds": 300, "rows": 4 },
+    "marketSummary": { "x": 30, "y": 895, "w": 740, "h": 235, "refreshSeconds": 900, "columns": 3 }
+  },
+  "deviceWrite": "not-executed"
+}

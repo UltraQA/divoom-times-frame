@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divoom Screen Builder</title>
+  <link rel="stylesheet" href="/editor/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Divoom Screen Builder</h1>
+      <p>Pixel Stockholm · локальный preview</p>
+    </div>
+    <div class="toolbar main-toolbar">
+      <label class="toolbar-select">Экран<select id="screenField"></select></label>
+      <label class="toolbar-select">Стиль<select id="styleField"></select></label>
+      <label class="toolbar-select">Фон<select id="backgroundField"></select></label>
+      <button id="saveButton" class="primary">Сохранить изменения</button>
+      <button id="deviceButton" class="danger">Применить на устройство</button>
+      <details class="tools-menu">
+        <summary>Инструменты</summary>
+        <div class="toolbar tools-toolbar">
+          <button id="undoButton" title="Cmd/Ctrl+Z">↶ Undo</button>
+          <button id="redoButton" title="Cmd/Ctrl+Shift+Z">↷ Redo</button>
+          <button id="gridButton">Сетка: вкл</button>
+          <button id="devicePreviewButton">Device Preview: вкл</button>
+          <button id="refreshDataButton">Обновить preview data</button>
+          <button id="newScreenButton">Новый экран</button>
+          <button id="duplicateScreenButton">Дублировать экран</button>
+          <button id="renameScreenButton">Переименовать экран</button>
+          <button id="resetButton">Сбросить</button>
+          <button id="exportButton">Экспорт JSON</button>
+        <button id="backupButton">Создать backup</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel layers-panel">
+      <div class="panel-heading"><h2>Слои</h2><span id="layerCount"></span></div>
+      <div id="layers" class="layers"></div>
+      <details class="side-section" open>
+        <summary>Библиотека виджетов</summary>
+        <button id="addWidgetButton" class="library-button">＋ Добавить виджет</button>
+        <div class="widget-library"><div id="widgetLibrary"></div></div>
+      </details>
+      <button id="openCatalogButton" class="catalog-launcher">＋ Открыть каталог виджетов</button>
+      <details class="side-section hint-section">
+        <summary>Подсказки</summary>
+        <p class="hint">Перетаскивай элементы. За углы можно менять размер. Привязка к сетке — 4 px.</p>
+      </details>
+    </aside>
+
+    <section class="stage-area">
+      <div id="previewModeBadge" class="preview-mode-badge device-on">DEVICE PREVIEW ON · calibrated for ClockId 60004</div>
+      <div class="stage-shell">
+        <div id="stage" class="stage" tabindex="0" aria-label="Canvas 800 на 1280">
+          <img class="background" src="/themes/pixel-stockholm/assets/pixel-stockholm-live-time-bg-v3.jpg" alt="">
+        </div>
+      </div>
+      <div class="stage-status"><span>Canvas 800×1280</span><span id="selectionStatus">Выбери слой</span><span id="applyStatus"></span></div>
+    </section>
+
+    <aside class="panel inspector-panel">
+      <div class="panel-heading"><h2>Свойства</h2></div>
+      <div id="emptyInspector" class="empty">Выбери слой, чтобы изменить его положение и размер.</div>
+      <form id="inspector" hidden>
+        <details class="inspector-section" open><summary>Основное</summary>
+          <label>Название слоя<input id="nameField"></label>
+          <div class="field-grid">
+            <label>Тип<select id="widgetTypeField"><option value="custom">Пользовательский</option><option value="text">Текст</option><option value="data">Данные</option></select></label>
+            <label>Источник данных<input id="dataSourceField" placeholder="например nas.online"></label>
+          </div>
+          <label>Текст preview / заглушка<input id="displayTextField" placeholder="например ONLINE или —"></label>
+          <button id="saveWidgetButton" type="button">Сохранить виджет в библиотеку</button>
+        </details>
+        <details class="inspector-section" open><summary>Типографика</summary>
+          <div class="field-grid">
+            <label>Шрифт Divoom<select id="fontField">
+              <option value="144">Silkscreen-Regular · ID 144</option>
+              <option value="66">Square pixel 12 · ID 66</option>
+              <option value="98">8-bit Arcade Out · ID 98</option>
+              <option value="102">Upheaval TT · ID 102</option>
+              <option value="298">Galmuri11-Bold · ID 298</option>
+            </select></label>
+            <label>Размер Divoom (size)<input id="fontSizeField" type="number" min="8" max="320" step="1"></label>
+          </div>
+          <div id="deviceCalibrationInfo" class="calibration-info"></div>
+        </details>
+        <details class="inspector-section" open><summary>Геометрия</summary>
+          <div class="field-grid">
+            <label>X<input id="xField" type="number" min="0" max="800"></label>
+            <label>Y<input id="yField" type="number" min="0" max="1280"></label>
+            <label>Ширина<input id="wField" type="number" min="1" max="800"></label>
+            <label>Высота<input id="hField" type="number" min="1" max="1280"></label>
+          </div>
+          <button id="centerButton" type="button">Центрировать по горизонтали</button>
+        </details>
+        <details class="inspector-section" open><summary>Обновление</summary>
+          <label>Интервал<select id="refreshField">
+            <option value="1">1 секунда</option><option value="10">10 секунд</option>
+            <option value="300">5 минут</option><option value="3600">1 час</option>
+            <option value="18000">5 часов</option>
+          </select></label>
+        </details>
+      </form>
+      <div class="validation-panel"><h3>Проверка</h3><div id="validation"></div></div>
+    </aside>
+  </main>
+  <div id="widgetCatalogModal" class="modal-backdrop" hidden>
+    <section class="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+      <div class="modal-heading"><div><p class="eyebrow">LIBRARY</p><h2 id="catalogTitle">Каталог виджетов</h2><p class="modal-subtitle">Выбери стиль и добавь вариант на текущий экран. Устройство не изменяется.</p></div><button id="closeCatalogButton" class="icon-button" aria-label="Закрыть каталог">×</button></div>
+      <div class="catalog-toolbar"><input id="catalogSearch" placeholder="Поиск виджета"><select id="catalogCategoryField"></select><select id="catalogStyleField"></select></div>
+      <div id="catalogStatus" class="catalog-status"></div>
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+  </div>
+  <script type="module" src="/editor/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "status": "ready-for-device-write",
+  "deviceWrite": "not-executed",
+  "selectionChange": "not-executed",
+  "target": {
+    "host": "192.168.0.74",
+    "port": 9000,
+    "model": "timesframe",
+    "canvas": "800x1280"
+  },
+  "mcpCall": {
+    "tool": "watchface_create_local_clock",
+    "arguments": {
+      "imagePath": "themes/pixel-stockholm/assets/pixel-stockholm-bg.jpg",
+      "metadata": {
+        "ClockName": "Pixel Stockholm Static",
+        "DialAssets": "image",
+        "ItemIdList": ["static_background_anchor"],
+        "ItemList": [
+          {
+            "item_id": "static_background_anchor",
+            "disp": 4,
+            "font": 24,
+            "size": 1,
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1,
+            "alig": 3,
+            "sep": 0,
+            "angle": 0,
+            "hier": 0,
+            "transp": 0,
+            "animation": 0,
+            "image_id": 0,
+            "image_addr": "",
+            "color_1": "#000000",
+            "color_2": "#000000"
+          }
+        ]
+      }
+    }
+  },
+  "preconditions": [
+    "pixel-stockholm-bg.jpg is 800x1280 JPEG and below 500 KiB",
+    "Do not call watchface_set_clock_select automatically",
+    "Read back the created clock before selecting it"
+  ],
+  "postflight": {
+    "tool": "watchface_get_local",
+    "arguments": { "clockId": "read created ClockId from create response" },
+    "required": true
+  }
+}

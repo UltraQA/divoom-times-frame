@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Stockholm Preview</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #070d18;
+      font-family: system-ui, sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: min(80vw, 400px);
+      aspect-ratio: 800 / 1280;
+      overflow: hidden;
+      box-shadow: 0 18px 60px #0008;
+    }
+    .dial {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cat-window {
+      position: absolute;
+      left: 67.5%;
+      top: 18.5%;
+      width: 12%;
+      height: 11%;
+      overflow: hidden;
+    }
+    .cat-sprite {
+      width: 362px;
+      height: 724px;
+      background: url("assets/cat-tail-sprite.png") 0 0 / 2172px 724px no-repeat;
+      transform: scale(0.27);
+      transform-origin: top left;
+      animation: tail-wag 1.4s steps(1, end) infinite;
+    }
+    @keyframes tail-wag {
+      0%, 9.99% { background-position-x: 0; }
+      10%, 19.99% { background-position-x: -362px; }
+      20%, 29.99% { background-position-x: -724px; }
+      30%, 39.99% { background-position-x: -1086px; }
+      40%, 49.99% { background-position-x: -1448px; }
+      50%, 59.99% { background-position-x: -1810px; }
+      60%, 69.99% { background-position-x: -1448px; }
+      70%, 79.99% { background-position-x: -1086px; }
+      80%, 89.99% { background-position-x: -724px; }
+      90%, 100% { background-position-x: -362px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cat-sprite { animation-play-state: paused; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Pixel Stockholm animated watchface preview">
+    <img class="dial" src="assets/pixel-stockholm-bg-no-cat.jpg" alt="Pixel Stockholm watchface">
+    <div class="cat-window" aria-hidden="true"><div class="cat-sprite"></div></div>
+  </main>
+</body>
+</html>

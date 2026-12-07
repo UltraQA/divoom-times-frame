@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/backups/
+data/editor-backups/
+data/editor-exports/
+data/editor-saves/
+data/latest.json
+data/*.json
+*.log
+.DS_Store
+

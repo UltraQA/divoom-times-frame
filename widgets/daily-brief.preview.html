@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Brief — Times Frame Preview</title>
+    <style>
+      :root { color-scheme: dark; font-family: "SF Pro Display", Inter, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101114; }
+      .frame { width: min(62.5vw, 400px); aspect-ratio: 800 / 1280; padding: 8%; display: flex; flex-direction: column; justify-content: space-between; color: #f5f7fa; background: linear-gradient(155deg, #1a1d24, #08090c 68%); box-shadow: 0 24px 80px #0008; }
+      .eyebrow { color: #9da8ba; font-size: clamp(8px, 1.7vw, 12px); letter-spacing: .16em; text-transform: uppercase; }
+      .time { margin-top: 12%; font-size: clamp(42px, 11vw, 76px); line-height: .9; letter-spacing: -.06em; font-weight: 650; }
+      .date { margin-top: 12px; color: #cbd4e3; font-size: clamp(11px, 2.4vw, 16px); letter-spacing: .04em; }
+      .rule { height: 1px; margin: 12% 0; background: #ffffff22; }
+      .metrics { display: grid; gap: 18px; }
+      .metric { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      .label { color: #8f9bae; font-size: clamp(9px, 1.9vw, 13px); letter-spacing: .1em; text-transform: uppercase; }
+      .value { font-size: clamp(16px, 3.8vw, 26px); font-weight: 600; }
+      .status { padding-top: 10%; color: #73e6a1; font-size: clamp(9px, 1.9vw, 13px); letter-spacing: .08em; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <main class="frame" aria-label="Daily Brief preview for Divoom Times Frame">
+      <section>
+        <div class="eyebrow">Stockholm · Thursday</div>
+        <div class="time">08:42</div>
+        <div class="date">04 DECEMBER 2026</div>
+      </section>
+      <section>
+        <div class="rule"></div>
+        <div class="metrics">
+          <div class="metric"><span class="label">Weather</span><span class="value">+4°</span></div>
+          <div class="metric"><span class="label">Brief</span><span class="value">Ready</span></div>
+          <div class="metric"><span class="label">NAS</span><span class="value">Online</span></div>
+        </div>
+        <div class="status">● All systems nominal</div>
+      </section>
+    </main>
+  </body>
+</html>

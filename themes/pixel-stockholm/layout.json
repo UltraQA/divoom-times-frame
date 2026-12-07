@@ -1,0 +1,21 @@
+{
+  "theme": "pixel-stockholm",
+  "canvas": { "width": 800, "height": 1280 },
+  "sections": {
+    "network": { "x": 40, "y": 32, "w": 350, "h": 90 },
+    "nas": { "x": 410, "y": 32, "w": 350, "h": 90 },
+    "clock": { "x": 40, "y": 150, "w": 720, "h": 240 },
+    "date": { "x": 40, "y": 405, "w": 720, "h": 70 },
+    "stocks": { "x": 40, "y": 510, "w": 350, "h": 300 },
+    "fxCrypto": { "x": 410, "y": 510, "w": 350, "h": 300 },
+    "skyline": { "x": 0, "y": 850, "w": 800, "h": 330 },
+    "footer": { "x": 40, "y": 1190, "w": 720, "h": 50 }
+  },
+  "animation": {
+    "skylineWindows": { "frames": 4, "intervalMs": 1400, "loop": true },
+    "waterReflection": { "frames": 2, "intervalMs": 900, "loop": true },
+    "catTail": { "frames": 6, "intervalMs": 220, "loop": true },
+    "weatherLayer": { "mode": "selected-by-weather", "loop": true }
+  },
+  "deviceWrite": "not-executed"
+}

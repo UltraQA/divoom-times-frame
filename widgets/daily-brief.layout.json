@@ -1,0 +1,22 @@
+{
+  "name": "Daily Brief",
+  "canvas": { "width": 800, "height": 1280 },
+  "safeArea": { "top": 96, "right": 64, "bottom": 96, "left": 64 },
+  "palette": {
+    "background": "#101114",
+    "primary": "#F5F7FA",
+    "secondary": "#CBD4E3",
+    "muted": "#8F9BAE",
+    "success": "#73E6A1"
+  },
+  "elements": [
+    { "id": "location", "role": "eyebrow", "x": 64, "y": 96, "w": 672, "h": 40, "content": "STOCKHOLM · THURSDAY" },
+    { "id": "time", "role": "clock_time", "x": 64, "y": 176, "w": 672, "h": 130, "content": "08:42" },
+    { "id": "date", "role": "date", "x": 64, "y": 330, "w": 672, "h": 46, "content": "04 DECEMBER 2026" },
+    { "id": "weather", "role": "temperature", "x": 64, "y": 720, "w": 672, "h": 56, "content": "+4°" },
+    { "id": "brief", "role": "status", "x": 64, "y": 800, "w": 672, "h": 56, "content": "READY" },
+    { "id": "nas", "role": "status", "x": 64, "y": 880, "w": 672, "h": 56, "content": "ONLINE" },
+    { "id": "system", "role": "system_status", "x": 64, "y": 1080, "w": 672, "h": 48, "content": "● ALL SYSTEMS NOMINAL" }
+  ],
+  "deviceWrite": "not-approved"
+}

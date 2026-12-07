@@ -1,0 +1,41 @@
+{
+  "status": "awaiting-device-write-approval",
+  "target": {
+    "host": "192.168.0.74",
+    "port": 9000,
+    "model": "timesframe",
+    "canvas": "800x1280"
+  },
+  "preflight": [
+    {
+      "tool": "watchface_get_local",
+      "arguments": { "useCurrentDisplayClock": true },
+      "purpose": "Confirm the current editable watchface before any write"
+    },
+    {
+      "tool": "watchface_get_fonts_local",
+      "arguments": {},
+      "purpose": "Confirm font ids installed on this device"
+    }
+  ],
+  "proposedOperation": {
+    "tool": "watchface_create_local_clock",
+    "reason": "Daily Brief changes the number and roles of layout rows; patching the existing 11-row watchface would be unsafe",
+    "arguments": {
+      "metadata": {
+        "ClockId": 0,
+        "NameEn": "Daily Brief",
+        "NameCn": "Daily Brief",
+        "ItemIdList": ["time_row"],
+        "ItemList": "Use validated font and disp ids from preflight"
+      },
+      "assets": "None"
+    }
+  },
+  "postflight": {
+    "tool": "watchface_get_local",
+    "arguments": { "useCurrentDisplayClock": true },
+    "required": true
+  },
+  "deviceWrite": "not-executed"
+}

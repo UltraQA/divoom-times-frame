@@ -1,0 +1,41 @@
+{
+  "status": "draft-only",
+  "deviceWrite": "not-approved",
+  "target": {
+    "host": "192.168.0.74",
+    "port": 9000,
+    "model": "timesframe",
+    "currentClockId": 187
+  },
+  "designDecision": "Replace the current 11-row table with five native-data rows; preserve the existing dial background by omitting asset fields.",
+  "fontSelection": {
+    "timeAndTemperature": { "id": 24, "name": "009-DS Digital", "reason": "Installed on device; suited to numeric values" },
+    "dateAndWeekday": { "id": 26, "name": "001-SourceHanSans", "reason": "Installed on device; readable Latin coverage" }
+  },
+  "mcpCall": {
+    "tool": "watchface_patch_local",
+    "arguments": {
+      "useCurrentDisplayClock": true,
+      "itemList": [
+        { "item_id": "daily_time", "disp": 4, "font": 24, "size": 96, "x": 80, "y": 150, "w": 640, "h": 180, "alig": 3, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#F5F7FA", "color_2": "#000000" },
+        { "item_id": "daily_weekday", "disp": 6, "font": 26, "size": 32, "x": 80, "y": 360, "w": 640, "h": 70, "alig": 3, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#CBD4E3", "color_2": "#000000" },
+        { "item_id": "daily_date", "disp": 53, "font": 26, "size": 30, "x": 80, "y": 440, "w": 640, "h": 70, "alig": 3, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#CBD4E3", "color_2": "#000000" },
+        { "item_id": "daily_temperature", "disp": 32, "font": 24, "size": 54, "x": 80, "y": 700, "w": 640, "h": 100, "alig": 3, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#F5F7FA", "color_2": "#000000" },
+        { "item_id": "daily_weather", "disp": 54, "font": 26, "size": 34, "x": 80, "y": 820, "w": 640, "h": 80, "alig": 3, "sep": 0, "angle": 0, "hier": 0, "transp": 100, "animation": 0, "image_id": 0, "image_addr": "", "color_1": "#73E6A1", "color_2": "#000000" }
+      ],
+      "itemIdList": ["daily_time", "daily_weekday", "daily_date", "daily_temperature", "daily_weather"]
+    }
+  },
+  "rawDeviceBody": {
+    "Command": "Device/PatchLocalClockInfo",
+    "ReturnCode": 0,
+    "UseCurrentDisplayClock": 1,
+    "ItemList": "Same as mcpCall.arguments.itemList",
+    "ItemIdList": ["daily_time", "daily_weekday", "daily_date", "daily_temperature", "daily_weather"]
+  },
+  "postflight": {
+    "tool": "watchface_get_local",
+    "arguments": { "useCurrentDisplayClock": true },
+    "required": true
+  }
+}
