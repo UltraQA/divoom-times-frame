@@ -170,6 +170,8 @@ npm run editor:start                         запуск портала
 npm run data:preview                         просмотр локальных данных
 npm run data:fetch-public                    загрузка публичных данных
 npm run data:watch                           обновление данных каждые 5 часов
+npm run screen:render-data                   собрать data-фон из data/latest.json
+npm run device:update-pixel-stockholm-live-data  применить data-фон к ClockId 60004
 npm run device:backup-clock                  backup ClockId 60004
 npm run device:apply-editor-pipeline        безопасное применение экспорта
 npm run device:create-pixel-stockholm-static создание static screen

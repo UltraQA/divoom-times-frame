@@ -13,6 +13,7 @@
     "device:create-pixel-stockholm-static": "node src/create-pixel-stockholm-static.mjs",
     "device:create-pixel-stockholm-data-v1": "node src/create-pixel-stockholm-data-v1.mjs",
     "device:update-pixel-stockholm-data": "node src/update-pixel-stockholm-data.mjs",
+    "device:update-pixel-stockholm-live-data": "node src/update-pixel-stockholm-live-data.mjs",
     "device:create-pixel-stockholm-live-time-test": "node src/create-pixel-stockholm-live-time-test.mjs",
     "device:update-pixel-stockholm-live-time-test": "node src/update-pixel-stockholm-live-time-test.mjs",
     "editor:start": "node src/editor-server.mjs",
@@ -23,6 +24,7 @@
     "data:fetch-public": "node --env-file=.env src/fetch-public-data.mjs",
     "data:watch": "node --env-file=.env src/data-scheduler.mjs",
     "screen:render": "SWIFT_MODULECACHE_PATH=/private/tmp/divoom-swift-module-cache CLANG_MODULE_CACHE_PATH=/private/tmp/divoom-swift-module-cache swiftc src/render-pixel-stockholm.swift -o /private/tmp/divoom-render-pixel-stockholm && /private/tmp/divoom-render-pixel-stockholm themes/pixel-stockholm/assets/pixel-stockholm-widget-bg.jpg themes/pixel-stockholm/assets/pixel-stockholm-data-v8.jpg data/latest.json",
+    "screen:render-data": "SWIFT_MODULECACHE_PATH=/private/tmp/divoom-swift-module-cache CLANG_MODULE_CACHE_PATH=/private/tmp/divoom-swift-module-cache swiftc src/render-pixel-stockholm.swift -o /private/tmp/divoom-render-pixel-stockholm && /private/tmp/divoom-render-pixel-stockholm themes/pixel-stockholm/assets/pixel-stockholm-widget-bg.jpg themes/pixel-stockholm/assets/pixel-stockholm-live-data-v1.jpg data/latest.json no-clock",
     "mcp:start": "mcp-divoom-lan"
   },
   "dependencies": {

@@ -5,7 +5,7 @@ const GRID = 4;
 const defaults = {
   network:{x:145,y:24,w:330,h:62,refreshSeconds:10,fontId:144,fontSize:20,visible:true,locked:false}, nas:{x:500,y:24,w:255,h:62,refreshSeconds:3600,fontId:144,fontSize:20,visible:true,locked:false},
   time:{x:40,y:128,w:360,h:120,refreshSeconds:1,fontId:144,fontSize:100,visible:true,locked:false}, date:{x:42,y:248,w:340,h:46,refreshSeconds:60,fontId:98,fontSize:35,visible:true,locked:false},
-  stocks:{x:28,y:410,w:360,h:365,refreshSeconds:18000,fontId:144,fontSize:36,visible:true,locked:false}, fxCrypto:{x:412,y:410,w:360,h:365,refreshSeconds:300,fontId:144,fontSize:36,visible:true,locked:false},
+  stocks:{x:28,y:410,w:360,h:365,refreshSeconds:18000,fontId:144,fontSize:36,visible:true,locked:false}, fxCrypto:{x:412,y:410,w:360,h:365,refreshSeconds:18000,fontId:144,fontSize:36,visible:true,locked:false},
   marketSummary:{x:30,y:895,w:740,h:235,refreshSeconds:18000,fontId:144,fontSize:24,visible:true,locked:false}
 };
 const labels = Object.fromEntries(Object.entries(widgetLibrary).map(([id, item])=>[id,item.label]));
