@@ -21,6 +21,7 @@
     "device:apply-editor-pipeline": "node src/apply-editor-export-pipeline.mjs",
     "data:preview": "node src/widget-data.mjs",
     "data:fetch-public": "node --env-file=.env src/fetch-public-data.mjs",
+    "data:watch": "node --env-file=.env src/data-scheduler.mjs",
     "screen:render": "SWIFT_MODULECACHE_PATH=/private/tmp/divoom-swift-module-cache CLANG_MODULE_CACHE_PATH=/private/tmp/divoom-swift-module-cache swiftc src/render-pixel-stockholm.swift -o /private/tmp/divoom-render-pixel-stockholm && /private/tmp/divoom-render-pixel-stockholm themes/pixel-stockholm/assets/pixel-stockholm-widget-bg.jpg themes/pixel-stockholm/assets/pixel-stockholm-data-v8.jpg data/latest.json",
     "mcp:start": "mcp-divoom-lan"
   },

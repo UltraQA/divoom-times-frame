@@ -182,13 +182,16 @@ async function fetchText(url, { fetchImpl = fetch, timeoutMs = 10000 } = {}) {
   }
 }
 
-export async function buildPublicMarketSnapshot({ apiKey = process.env.TWELVE_DATA_API_KEY, fetchImpl = fetch, now = new Date() } = {}) {
+export async function buildPublicMarketSnapshot({ apiKey = process.env.TWELVE_DATA_API_KEY, fetchImpl = fetch, now = new Date(), previousSnapshot = null, includeFxCrypto = true, includeStocks = true, includeMarketSummary = true } = {}) {
   const config = await loadWidgetConfig();
   const snapshot = createEmptySnapshot(now, config);
   snapshot.nas = createNasStub(now);
   snapshot.network = createNetworkPlaceholder(now);
+  if (previousSnapshot && !includeFxCrypto) snapshot.fxCrypto = previousSnapshot.fxCrypto ?? snapshot.fxCrypto;
+  if (previousSnapshot && !includeStocks) snapshot.stocks = previousSnapshot.stocks ?? snapshot.stocks;
+  if (previousSnapshot && !includeMarketSummary) snapshot.marketSummary = previousSnapshot.marketSummary ?? snapshot.marketSummary;
 
-  try {
+  if (includeFxCrypto) try {
     const crypto = await fetchJson(buildCoinGeckoUrl(), { fetchImpl });
     for (const item of snapshot.fxCrypto.filter((row) => row.kind === "crypto")) {
       const id = item.symbol.startsWith("BTC") ? "bitcoin" : "ethereum";
@@ -206,54 +209,64 @@ export async function buildPublicMarketSnapshot({ apiKey = process.env.TWELVE_DA
     }
   }
 
-  for (const item of snapshot.fxCrypto.filter((row) => row.kind === "fx")) {
-    try {
-      const currency = item.symbol.split("/")[1];
-      const csv = await fetchText(buildEcbDailyRateUrl(currency), { fetchImpl });
-      Object.assign(item, normalizeEcbCsv(csv, item.symbol, now));
-    } catch (error) {
-      item.source = "ecb-error";
-      item.error = error.message;
+  if (includeFxCrypto) {
+    for (const item of snapshot.fxCrypto.filter((row) => row.kind === "fx")) {
+      try {
+        const currency = item.symbol.split("/")[1];
+        const csv = await fetchText(buildEcbDailyRateUrl(currency), { fetchImpl });
+        Object.assign(item, normalizeEcbCsv(csv, item.symbol, now));
+      } catch (error) {
+        item.source = "ecb-error";
+        item.error = error.message;
+      }
     }
   }
 
-  if (apiKey) {
-    snapshot.stocks = [];
-    for (const stock of config.stocks) {
-      try {
-        const payload = await fetchJson(buildTwelveDataQuoteUrl(stock.symbol, apiKey, stock.exchange), { fetchImpl });
-        snapshot.stocks.push(normalizeTwelveDataQuote(payload, stock.symbol, now, stock.name));
-      } catch (error) {
-        snapshot.stocks.push(pendingQuote(stock.symbol, now, {
-          name: stock.name,
-          source: error.message.startsWith("HTTP 404") ? "stub" : "twelve-data-error",
-          error: error.message
-        }));
+  if (includeStocks) {
+    if (apiKey) {
+      snapshot.stocks = [];
+      for (const stock of config.stocks) {
+        try {
+          const payload = await fetchJson(buildTwelveDataQuoteUrl(stock.symbol, apiKey, stock.exchange), { fetchImpl });
+          snapshot.stocks.push(normalizeTwelveDataQuote(payload, stock.symbol, now, stock.name));
+        } catch (error) {
+          snapshot.stocks.push(pendingQuote(stock.symbol, now, {
+            name: stock.name,
+            source: error.message.startsWith("HTTP 404") ? "stub" : "twelve-data-error",
+            error: error.message
+          }));
+        }
+      }
+    } else {
+      for (const item of snapshot.stocks) {
+        item.value = "—";
+        item.source = "stub";
+        item.stale = false;
       }
     }
-    snapshot.marketSummary = [];
-    for (const index of config.marketSummary) {
-      try {
-        const payload = await fetchJson(buildTwelveDataQuoteUrl(index.symbol, apiKey, index.exchange), { fetchImpl });
-        snapshot.marketSummary.push(normalizeTwelveDataQuote(payload, index.symbol, now, index.name));
-      } catch (error) {
-        snapshot.marketSummary.push(pendingQuote(index.symbol, now, {
-          name: index.name,
-          source: error.message.startsWith("HTTP 404") ? "stub" : "twelve-data-error",
-          error: error.message
-        }));
+  }
+
+  if (includeMarketSummary) {
+    if (apiKey) {
+      snapshot.marketSummary = [];
+      for (const index of config.marketSummary) {
+        try {
+          const payload = await fetchJson(buildTwelveDataQuoteUrl(index.symbol, apiKey, index.exchange), { fetchImpl });
+          snapshot.marketSummary.push(normalizeTwelveDataQuote(payload, index.symbol, now, index.name));
+        } catch (error) {
+          snapshot.marketSummary.push(pendingQuote(index.symbol, now, {
+            name: index.name,
+            source: error.message.startsWith("HTTP 404") ? "stub" : "twelve-data-error",
+            error: error.message
+          }));
+        }
       }
-    }
-  } else {
-    for (const item of snapshot.stocks) {
-      item.value = "—";
-      item.source = "stub";
-      item.stale = false;
-    }
-    for (const item of snapshot.marketSummary) {
-      item.value = "—";
-      item.source = "stub";
-      item.stale = false;
+    } else {
+      for (const item of snapshot.marketSummary) {
+        item.value = "—";
+        item.source = "stub";
+        item.stale = false;
+      }
     }
   }
 
