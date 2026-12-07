@@ -1,0 +1,27 @@
+{
+  "canvas": { "width": 800, "height": 1280 },
+  "spacing": { "xs": 8, "sm": 16, "md": 24, "lg": 32, "xl": 48 },
+  "radii": { "pixel": 8, "minimal": 20, "cartoon": 28 },
+  "typography": { "hero": { "role": "time", "size": 104, "weight": "bold" }, "title": { "role": "date", "size": 30, "weight": "semibold" }, "body": { "role": "data", "size": 26, "weight": "medium" }, "caption": { "role": "status", "size": 20, "weight": "regular" } },
+  "styles": {
+    "pixel": { "fontId": 144, "accent": "#19E9EF", "surface": "#10263A", "text": "#F4FBFF" },
+    "minimal": { "fontId": 66, "accent": "#B96D52", "surface": "#FFFDF8", "text": "#242321" },
+    "cartoon": { "fontId": 98, "accent": "#F26B5B", "surface": "#FFF9E9", "text": "#26324A" }
+  },
+  "swiftUI": {
+    "surface": "DashboardWidgetSurface",
+    "frame": "DashboardWidgetFrame",
+    "divider": "DashboardDivider",
+    "icon": "DashboardStatusIcon",
+    "textSlot": "DashboardTextSlot"
+  },
+  "widgets": [
+    { "id": "time", "kind": "live", "defaultText": "13:03" },
+    { "id": "date", "kind": "live", "defaultText": "MON, DEC 07" },
+    { "id": "network", "kind": "data", "defaultText": "ONLINE" },
+    { "id": "nas", "kind": "data", "defaultText": "NAS ONLINE" },
+    { "id": "stocks", "kind": "data", "defaultText": "NVDA  +2.4%" },
+    { "id": "fxCrypto", "kind": "data", "defaultText": "EUR/SEK  11.24" },
+    { "id": "marketSummary", "kind": "data", "defaultText": "MARKET SUMMARY" }
+  ]
+}

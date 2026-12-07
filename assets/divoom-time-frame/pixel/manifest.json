@@ -1,0 +1,16 @@
+{
+  "id": "divoom-time-frame-pixel-v1",
+  "style": "pixel",
+  "canvas": { "width": 800, "height": 1280 },
+  "background": { "asset": "background.jpg", "deviceReady": true, "format": "JPEG" },
+  "palette": { "background": "#081526", "surface": "#10263A", "accent": "#19E9EF", "secondary": "#A7A2FF", "warm": "#FFC857", "text": "#F4FBFF" },
+  "layers": [
+    { "id": "widgets", "asset": "layers/widgets.svg", "swiftUI": "DashboardWidgetSurface" },
+    { "id": "frames", "asset": "layers/frames.svg", "swiftUI": "DashboardWidgetFrame" },
+    { "id": "dividers", "asset": "layers/dividers.svg", "swiftUI": "DashboardDivider" },
+    { "id": "icons", "asset": "layers/icons.svg", "swiftUI": "DashboardStatusIcon" },
+    { "id": "text-slots", "asset": "layers/text-slots.svg", "swiftUI": "DashboardTextSlot" }
+  ],
+  "safeAreas": { "status": [24, 24, 752, 72], "time": [80, 146, 640, 154], "cards": [24, 390, 752, 394], "summary": [24, 856, 752, 250] },
+  "widgetSet": ["time", "date", "network", "nas", "stocks", "fxCrypto", "marketSummary"]
+}

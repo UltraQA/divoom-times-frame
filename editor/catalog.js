@@ -19,7 +19,10 @@ export const backgroundCatalog = {
   pixel: { label: 'Пиксельный Stockholm', path: 'themes/pixel-stockholm/assets/pixel-stockholm-live-time-bg-v3.jpg', deviceReady: true },
   cartoon: { label: 'Мультяшный city', path: 'themes/pixel-stockholm/assets/pixel-stockholm-bg-no-cat.jpg', deviceReady: true },
   sciFi: { label: 'Sci-Fi grid', path: 'assets/daily-brief-bg.jpg', deviceReady: true },
-  minimal: { label: 'Минималистичный dark', path: 'assets/daily-brief-bg.jpg', deviceReady: true }
+  minimal: { label: 'Минималистичный dark', path: 'assets/daily-brief-bg.jpg', deviceReady: true },
+  divoomPixel: { label: 'Divoom Pixel · v1', path: 'assets/divoom-time-frame/pixel/background.jpg', deviceReady: true },
+  divoomMinimal: { label: 'Divoom Minimal · v1', path: 'assets/divoom-time-frame/minimal/background.jpg', deviceReady: true },
+  divoomCartoon: { label: 'Divoom Cartoon · v1', path: 'assets/divoom-time-frame/cartoon/background.jpg', deviceReady: true }
 };
 
 export const widgetVariantStyles = [
