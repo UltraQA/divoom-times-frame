@@ -83,7 +83,13 @@ image.lockFocus()
 background.draw(in: NSRect(x: 0, y: 0, width: 800, height: 1280), from: .zero, operation: .copy, fraction: 1)
 
 let fontDirectory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("assets/fonts")
-for file in ["PixelOperator.ttf", "PixelOperator-Bold.ttf", "PixelOperatorMono-Bold.ttf", "PixelOperatorMonoHB8.ttf", "PixelOperatorHB8.ttf"] {
+for file in [
+    "PixelOperator.ttf", "PixelOperator-Bold.ttf",
+    "PixelOperator8.ttf", "PixelOperator8-Bold.ttf",
+    "PixelOperatorHB.ttf", "PixelOperatorHB8.ttf", "PixelOperatorHBSC.ttf",
+    "PixelOperatorMono.ttf", "PixelOperatorMono-Bold.ttf", "PixelOperatorMono8.ttf", "PixelOperatorMono8-Bold.ttf", "PixelOperatorMonoHB.ttf", "PixelOperatorMonoHB8.ttf",
+    "PixelOperatorSC.ttf", "PixelOperatorSC-Bold.ttf"
+] {
     let url = fontDirectory.appendingPathComponent(file)
     CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
 }
