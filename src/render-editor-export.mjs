@@ -1,10 +1,16 @@
-import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
-const exportPath = resolve(process.argv[2] ?? "data/editor-exports/latest.json");
+const exportDirectory = resolve("data/editor-exports");
+const exportArgument = process.argv[2];
+const exportFile = exportArgument ?? (await readdir(exportDirectory)
+  .then((files) => files.filter((file) => file.endsWith(".json")).sort().at(-1))
+  .catch(() => null));
+if (!exportFile) throw new Error("Не найден editor export. Сначала экспортируй JSON из портала или передай путь первым аргументом.");
+const exportPath = resolve(exportFile.includes("/") ? exportFile : exportDirectory, exportFile);
 const outputPath = resolve(process.argv[3] ?? "data/editor-renders/modular-preview.jpg");
 const exported = JSON.parse(await readFile(exportPath, "utf8"));
 const backgroundPath = resolve(projectRoot, exported.background ?? "assets/divoom-time-frame/pixel/background-no-city.png");
