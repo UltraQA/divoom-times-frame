@@ -27,11 +27,22 @@ let modulesPath = args.count > 5 ? args[5] : ""
 struct ImageModule: Decodable {
     let type: String
     let asset: String?
+    let fontId: Int?
+    let fontSize: Double?
+    let calendarLayout: CalendarLayout?
     let imageFit: String?
     let x: Double
     let y: Double
     let w: Double
     let h: Double
+}
+
+struct CalendarLayout: Decodable {
+    let columns: Int?
+    let rows: Int?
+    let alignment: String?
+    let weekdayAlignment: String?
+    let dateAlignment: String?
 }
 
 struct ModulePlan: Decodable {
@@ -172,28 +183,56 @@ func drawCalendarModule(_ module: ImageModule) {
     let width = CGFloat(module.w)
     let height = CGFloat(module.h)
     let calendar = Calendar(identifier: .gregorian)
+    let columns = max(1, module.calendarLayout?.columns ?? 7)
+    let rows = max(1, module.calendarLayout?.rows ?? 6)
+    let baseSize = CGFloat(module.fontSize ?? 18)
+    let titleSize = max(10, baseSize)
+    let weekdaySize = max(8, baseSize * 0.72)
+    let daySize = max(8, baseSize * 0.82)
+    let fontName: String = {
+        switch module.fontId ?? 144 {
+        case 66: return "PixelOperatorMono"
+        case 98: return "PixelOperator8"
+        case 102: return "PixelOperatorHB"
+        case 298: return "PixelOperatorSC"
+        default: return "PixelOperator"
+        }
+    }()
+    func drawCalendarText(_ text: String, centerX: CGFloat, y: CGFloat, size: CGFloat, color: NSColor, bold: Bool = false) {
+        let selected = NSFont(name: fontName, size: size) ?? NSFont.monospacedSystemFont(ofSize: size, weight: bold ? .bold : .regular)
+        let attributes: [NSAttributedString.Key: Any] = [.font: selected, .foregroundColor: color]
+        let textWidth = (text as NSString).size(withAttributes: attributes).width
+        (text as NSString).draw(at: NSPoint(x: centerX - textWidth / 2, y: y), withAttributes: attributes)
+    }
     let now = Date()
     let monthFormatter = DateFormatter()
     monthFormatter.locale = Locale(identifier: "en_US_POSIX")
     monthFormatter.dateFormat = "LLLL"
-    draw(monthFormatter.string(from: now).uppercased(), x: x + 16, y: y + height - 30, size: 18, color: NSColor.systemRed, bold: true)
-    draw("M  T  W  T  F  S  S", x: x + 16, y: y + height - 57, size: 13, color: muted, bold: true)
+    drawCalendarText(monthFormatter.string(from: now).uppercased(), centerX: x + width / 2, y: y + height - titleSize - 12, size: titleSize, color: NSColor.systemRed, bold: true)
+    let cellWidth = width / CGFloat(columns)
+    let weekdayY = y + height - titleSize - weekdaySize - 22
+    for column in 0..<columns {
+        let weekday = ["M", "T", "W", "T", "F", "S", "S"][column % 7]
+        drawCalendarText(weekday, centerX: x + (CGFloat(column) + 0.5) * cellWidth, y: weekdayY, size: weekdaySize, color: cyan, bold: true)
+    }
     guard let range = calendar.range(of: .day, in: .month, for: now), let first = calendar.date(from: calendar.dateComponents([.year, .month], from: now)) else { return }
     let weekday = calendar.component(.weekday, from: first)
     let mondayOffset = (weekday + 5) % 7
-    let cellWidth = width / 7
-    let cellHeight = max(20, (height - 72) / 6)
+    let gridBottom = y + 10
+    let gridTop = weekdayY - 12
+    let cellHeight = max(12, (gridTop - gridBottom) / CGFloat(rows))
     for day in range {
         let index = mondayOffset + day - 1
-        let column = index % 7
-        let row = index / 7
-        let cellX = x + CGFloat(column) * cellWidth
-        let cellY = y + height - 82 - CGFloat(row + 1) * cellHeight + 4
+        let column = index % columns
+        let row = index / columns
+        let cellCenterX = x + (CGFloat(column) + 0.5) * cellWidth
+        let cellCenterY = gridTop - (CGFloat(row) + 0.5) * cellHeight
         if day == calendar.component(.day, from: now) {
             NSColor.systemRed.setFill()
-            NSBezierPath(ovalIn: NSRect(x: cellX + cellWidth * 0.22, y: cellY - 2, width: cellWidth * 0.56, height: cellHeight * 0.72)).fill()
+            let diameter = min(cellWidth * 0.58, cellHeight * 0.72)
+            NSBezierPath(ovalIn: NSRect(x: cellCenterX - diameter / 2, y: cellCenterY - diameter / 2, width: diameter, height: diameter)).fill()
         }
-        draw(String(day), x: cellX + cellWidth * 0.37, y: cellY, size: 13, color: day == calendar.component(.day, from: now) ? white : muted, bold: true)
+        drawCalendarText(String(day), centerX: cellCenterX, y: cellCenterY - daySize * 0.34, size: daySize, color: day == calendar.component(.day, from: now) ? white : white, bold: true)
     }
 }
 

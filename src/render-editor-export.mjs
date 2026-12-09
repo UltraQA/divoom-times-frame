@@ -23,6 +23,9 @@ const modules = Object.values(exported.slots ?? {})
   .map((slot) => ({
     type: slot.type,
     asset: slot.asset ? resolve(projectRoot, slot.asset) : null,
+    fontId: slot.fontId,
+    fontSize: slot.fontSize,
+    calendarLayout: slot.calendarLayout,
     imageFit: slot.imageFit ?? (/stockholm-(wide|compact)/.test(slot.asset ?? "") ? "cover" : "contain"),
     x: Number(slot.x),
     y: Number(slot.y),
