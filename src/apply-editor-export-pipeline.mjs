@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -8,18 +9,17 @@ const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const exportPath = resolve(process.argv[2]);
 const exported = JSON.parse(await readFile(exportPath, "utf8"));
 const clockId = Number(process.env.DIVOOM_LIVE_TIME_CLOCK_ID ?? "60004");
-const imagePath = resolve(projectRoot, exported.background ?? "themes/pixel-stockholm/assets/pixel-stockholm-live-time-bg-v3.jpg");
 const backupDir = resolve(projectRoot, "data/editor-backups");
 await mkdir(backupDir, { recursive: true });
 const backupPath = resolve(backupDir, `${new Date().toISOString().replaceAll(/[:.]/g, "-")}-clock-${clockId}.json`);
+const renderDir = resolve(projectRoot, "data/device-renders");
+await mkdir(renderDir, { recursive: true });
+const renderName = `pixel-stockholm-device-${Date.now()}.jpg`;
+const imagePath = resolve(renderDir, renderName);
+const renderScript = fileURLToPath(new URL("./render-editor-export.mjs", import.meta.url));
+execFileSync(process.execPath, [renderScript, exportPath, imagePath], { cwd: projectRoot, env: process.env, stdio: "inherit" });
 
 const slots = exported.slots ?? {};
-const unsupportedModules = Object.entries(slots)
-  .filter(([, slot]) => ["image", "calendar"].includes(slot?.type))
-  .map(([id]) => id);
-if (unsupportedModules.length) {
-  throw new Error(`Device rasterization is not ready for modules: ${unsupportedModules.join(", ")}. Save the design, but do not apply it yet.`);
-}
 const baseItem = (item_id, disp, font, size, x, y, w, h, color) => ({ item_id, disp, font, size, x, y, w, h, alig: 4, sep: 0, angle: 0, hier: 0, transp: 100, animation: 0, image_id: 0, image_addr: "", color_1: color, color_2: "#000000" });
 const time = slots.time ?? { x: 40, y: 128, w: 360, h: 120, fontId: 144, fontSize: 100 };
 const date = slots.date ?? { x: 42, y: 248, w: 340, h: 46, fontId: 98, fontSize: 35 };
@@ -41,7 +41,7 @@ try {
   await client.connect(transport);
   const before = ensureOk(await client.callTool({ name: "watchface_get_local", arguments: { clockId } }), "read current screen");
   await writeFile(backupPath, JSON.stringify({ clockId, capturedAt: new Date().toISOString(), exportPath, before }, null, 2));
-  const patch = ensureOk(await client.callTool({ name: "watchface_patch_local", arguments: { clockId, itemIdList: itemList.map(item => item.item_id), itemList, dialAssetsPath: imagePath, fileName: "pixel-stockholm-live-time-bg-v3.jpg" } }), "patch screen");
+  const patch = ensureOk(await client.callTool({ name: "watchface_patch_local", arguments: { clockId, itemIdList: itemList.map(item => item.item_id), itemList, dialAssetsPath: imagePath, fileName: renderName } }), "patch screen");
   const afterPatch = ensureOk(await client.callTool({ name: "watchface_get_local", arguments: { clockId } }), "read patched screen");
   ensureOk(await client.callTool({ name: "watchface_onoff_screen", arguments: { onOff: 0 } }), "turn screen off");
   await wait(2000);
@@ -49,5 +49,5 @@ try {
   await wait(2000);
   const selection = ensureOk(await client.callTool({ name: "watchface_set_clock_select", arguments: { clockId } }), "select screen");
   const after = ensureOk(await client.callTool({ name: "watchface_get_local", arguments: { clockId } }), "final read-back");
-  console.log(JSON.stringify({ ok: true, clockId, backupPath, itemList, patch, afterPatch, selection, after }, null, 2));
+  console.log(JSON.stringify({ ok: true, clockId, backupPath, imagePath, renderName, itemList, patch, afterPatch, selection, after }, null, 2));
 } finally { await client.close(); }
