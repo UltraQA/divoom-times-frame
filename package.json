@@ -25,6 +25,7 @@
     "data:watch": "node --env-file=.env src/data-scheduler.mjs",
     "screen:render": "SWIFT_MODULECACHE_PATH=/private/tmp/divoom-swift-module-cache CLANG_MODULE_CACHE_PATH=/private/tmp/divoom-swift-module-cache swiftc src/render-pixel-stockholm.swift -o /private/tmp/divoom-render-pixel-stockholm && /private/tmp/divoom-render-pixel-stockholm themes/pixel-stockholm/assets/pixel-stockholm-widget-bg.jpg themes/pixel-stockholm/assets/pixel-stockholm-data-v8.jpg data/latest.json",
     "screen:render-data": "SWIFT_MODULECACHE_PATH=/private/tmp/divoom-swift-module-cache CLANG_MODULE_CACHE_PATH=/private/tmp/divoom-swift-module-cache swiftc src/render-pixel-stockholm.swift -o /private/tmp/divoom-render-pixel-stockholm && /private/tmp/divoom-render-pixel-stockholm themes/pixel-stockholm/assets/pixel-stockholm-widget-bg.jpg themes/pixel-stockholm/assets/pixel-stockholm-live-data-v1.jpg data/latest.json no-clock",
+    "screen:render-export": "node src/render-editor-export.mjs",
     "mcp:start": "mcp-divoom-lan"
   },
   "dependencies": {

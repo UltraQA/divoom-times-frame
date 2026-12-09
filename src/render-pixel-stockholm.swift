@@ -22,6 +22,28 @@ let backgroundPath = args.count > 1 ? args[1] : "themes/pixel-stockholm/assets/p
 let outputPath = args.count > 2 ? args[2] : "themes/pixel-stockholm/assets/pixel-stockholm-data-v1.jpg"
 let snapshotPath = args.count > 3 ? args[3] : ""
 let includesStaticClock = args.count <= 4 || args[4] != "no-clock"
+let modulesPath = args.count > 5 ? args[5] : ""
+
+struct ImageModule: Decodable {
+    let type: String
+    let asset: String?
+    let imageFit: String?
+    let x: Double
+    let y: Double
+    let w: Double
+    let h: Double
+}
+
+struct ModulePlan: Decodable {
+    let modules: [ImageModule]
+}
+
+func loadModules() -> [ImageModule] {
+    guard !modulesPath.isEmpty,
+          let data = FileManager.default.contents(atPath: modulesPath),
+          let plan = try? JSONDecoder().decode(ModulePlan.self, from: data) else { return [] }
+    return plan.modules
+}
 
 func loadSnapshot() -> Snapshot {
     if !snapshotPath.isEmpty, let data = FileManager.default.contents(atPath: snapshotPath), !data.isEmpty {
@@ -102,6 +124,61 @@ func drawRight(_ text: String, rightX: CGFloat, y: CGFloat, size: CGFloat, color
     (text as NSString).draw(at: NSPoint(x: rightX - width, y: y), withAttributes: attributes)
 }
 
+func drawImageModule(_ module: ImageModule) {
+    guard module.type == "image", let asset = module.asset, let image = NSImage(contentsOfFile: asset) else { return }
+    let target = NSRect(x: CGFloat(module.x), y: 1280 - CGFloat(module.y + module.h), width: CGFloat(module.w), height: CGFloat(module.h))
+    let sourceAspect = image.size.width / max(image.size.height, 1)
+    let targetAspect = target.width / max(target.height, 1)
+    let fit = module.imageFit ?? "contain"
+    var destination = target
+    if fit == "contain" {
+        if sourceAspect > targetAspect {
+            let height = target.width / sourceAspect
+            destination.origin.y += (target.height - height) / 2
+            destination.size.height = height
+        } else {
+            let width = target.height * sourceAspect
+            destination.origin.x += (target.width - width) / 2
+            destination.size.width = width
+        }
+    }
+    image.draw(in: destination, from: .zero, operation: .sourceOver, fraction: 1)
+}
+
+func drawCalendarModule(_ module: ImageModule) {
+    let x = CGFloat(module.x)
+    let y = 1280 - CGFloat(module.y + module.h)
+    let width = CGFloat(module.w)
+    let height = CGFloat(module.h)
+    let card = NSRect(x: x, y: y, width: width, height: height)
+    NSColor(calibratedWhite: 0.16, alpha: 0.96).setFill()
+    NSBezierPath(roundedRect: card, xRadius: 16, yRadius: 16).fill()
+    let calendar = Calendar(identifier: .gregorian)
+    let now = Date()
+    let monthFormatter = DateFormatter()
+    monthFormatter.locale = Locale(identifier: "en_US_POSIX")
+    monthFormatter.dateFormat = "LLLL"
+    draw(monthFormatter.string(from: now).uppercased(), x: x + 16, y: y + height - 30, size: 18, color: NSColor.systemRed, bold: true)
+    draw("M  T  W  T  F  S  S", x: x + 16, y: y + height - 57, size: 13, color: muted, bold: true)
+    guard let range = calendar.range(of: .day, in: .month, for: now), let first = calendar.date(from: calendar.dateComponents([.year, .month], from: now)) else { return }
+    let weekday = calendar.component(.weekday, from: first)
+    let mondayOffset = (weekday + 5) % 7
+    let cellWidth = width / 7
+    let cellHeight = max(20, (height - 72) / 6)
+    for day in range {
+        let index = mondayOffset + day - 1
+        let column = index % 7
+        let row = index / 7
+        let cellX = x + CGFloat(column) * cellWidth
+        let cellY = y + height - 82 - CGFloat(row + 1) * cellHeight + 4
+        if day == calendar.component(.day, from: now) {
+            NSColor.systemRed.setFill()
+            NSBezierPath(ovalIn: NSRect(x: cellX + cellWidth * 0.22, y: cellY - 2, width: cellWidth * 0.56, height: cellHeight * 0.72)).fill()
+        }
+        draw(String(day), x: cellX + cellWidth * 0.37, y: cellY, size: 13, color: day == calendar.component(.day, from: now) ? white : muted, bold: true)
+    }
+}
+
 func value(_ quote: Quote?) -> String {
     let symbol = quote?.symbol ?? ""
     let isSek = symbol.contains("SEK") || ["VOLV.B", "SAAB.B", "INVE.A"].contains(symbol)
@@ -176,6 +253,11 @@ func drawRows(_ rows: [Quote], x: CGFloat, rightX: CGFloat, y: CGFloat, color: N
         drawRight(change(row), rightX: rightX, y: rowY - 34, size: 24, color: row.changePercent ?? 0 >= 0 ? color : amber, bold: true)
         sparkline(x: x + 140, y: rowY - 34, positive: (row.changePercent ?? 0) >= 0, color: row.changePercent ?? 0 >= 0 ? color : amber)
     }
+}
+
+for module in loadModules() {
+    if module.type == "calendar" { drawCalendarModule(module) }
+    else { drawImageModule(module) }
 }
 
 drawRows(snapshot.stocks, x: 30, rightX: 374, y: 800, color: green)

@@ -44,6 +44,7 @@
       <details class="side-section" open>
         <summary>Библиотека виджетов</summary>
         <button id="addWidgetButton" class="library-button">＋ Добавить виджет</button>
+        <label class="module-filter">Модули<select id="moduleFilterField"><option value="all">Все модули</option><option value="widgets">Данные и системные</option><option value="scenes">Stockholm-сцены</option><option value="calendar">Календарь</option></select></label>
         <div class="widget-library"><div id="widgetLibrary"></div></div>
       </details>
       <button id="openCatalogButton" class="catalog-launcher">＋ Открыть каталог виджетов</button>
@@ -73,6 +74,7 @@
             <label>Тип<select id="widgetTypeField"><option value="custom">Пользовательский</option><option value="text">Текст</option><option value="data">Данные</option></select></label>
             <label>Источник данных<input id="dataSourceField" placeholder="например nas.online"></label>
           </div>
+          <label id="imageFitRow" hidden>Масштаб изображения<select id="imageFitField"><option value="contain">Contain · сохранить пропорции</option><option value="cover">Cover · заполнить блок</option><option value="stretch">Stretch · растянуть</option></select></label>
           <label>Текст preview / заглушка<input id="displayTextField" placeholder="например ONLINE или —"></label>
           <button id="saveWidgetButton" type="button">Сохранить виджет в библиотеку</button>
         </details>
