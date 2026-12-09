@@ -6,6 +6,7 @@ data/backups/
 data/editor-backups/
 data/editor-exports/
 data/editor-saves/
+data/editor-renders/
 data/latest.json
 data/*.json
 *.log
