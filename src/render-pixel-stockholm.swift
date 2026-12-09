@@ -221,18 +221,26 @@ func drawCalendarModule(_ module: ImageModule) {
         let weekday = ["M", "T", "W", "T", "F", "S", "S"][column % 7]
         drawCalendarText(weekday, centerX: x + (CGFloat(column) + 0.5) * cellWidth, y: weekdayY, size: weekdaySize, color: cyan, bold: true)
     }
+    let separatorY = weekdayY - 10
+    let separator = NSBezierPath()
+    separator.move(to: NSPoint(x: x + 4, y: separatorY))
+    separator.line(to: NSPoint(x: x + width - 4, y: separatorY))
+    cyan.withAlphaComponent(0.45).setStroke()
+    separator.lineWidth = 1
+    separator.stroke()
     guard let range = calendar.range(of: .day, in: .month, for: now), let first = calendar.date(from: calendar.dateComponents([.year, .month], from: now)) else { return }
     let weekday = calendar.component(.weekday, from: first)
     let mondayOffset = (weekday + 5) % 7
     let gridBottom = y + 10
-    let gridTop = weekdayY - 12
-    let cellHeight = max(12, (gridTop - gridBottom) / CGFloat(rows))
+    let gridTop = separatorY - 8
+    let rowGap = max(2, daySize * 0.22)
+    let cellHeight = max(12, (gridTop - gridBottom - rowGap * CGFloat(rows - 1)) / CGFloat(rows))
     for day in range {
         let index = mondayOffset + day - 1
         let column = index % columns
         let row = index / columns
         let cellCenterX = x + (CGFloat(column) + 0.5) * cellWidth
-        let cellCenterY = gridTop - (CGFloat(row) + 0.5) * cellHeight
+        let cellCenterY = gridTop - CGFloat(row) * (cellHeight + rowGap) - cellHeight / 2
         if day == calendar.component(.day, from: now) {
             NSColor.systemRed.setFill()
             let diameter = min(cellWidth * 0.58, cellHeight * 0.72)
