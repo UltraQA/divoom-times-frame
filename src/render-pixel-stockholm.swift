@@ -235,6 +235,15 @@ func drawCalendarModule(_ module: ImageModule) {
     let gridTop = separatorY - 8
     let rowGap = max(2, daySize * 0.22)
     let cellHeight = max(12, (gridTop - gridBottom - rowGap * CGFloat(rows - 1)) / CGFloat(rows))
+    for row in 1..<rows {
+        let lineY = gridTop - CGFloat(row) * cellHeight - CGFloat(row - 1) * rowGap - rowGap / 2
+        let rowSeparator = NSBezierPath()
+        rowSeparator.move(to: NSPoint(x: x + 4, y: lineY))
+        rowSeparator.line(to: NSPoint(x: x + width - 4, y: lineY))
+        cyan.withAlphaComponent(0.18).setStroke()
+        rowSeparator.lineWidth = 1
+        rowSeparator.stroke()
+    }
     for day in range {
         let index = mondayOffset + day - 1
         let column = index % columns
