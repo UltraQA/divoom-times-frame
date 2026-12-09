@@ -10,12 +10,12 @@ export const widgetLibrary = {
 };
 
 export const imageWidgetLibrary = {
-  stockholmWideEvening: { label: 'Stockholm · wide · evening', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-evening.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
-  stockholmWideSummer: { label: 'Stockholm · wide · summer', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-summer.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
-  stockholmWideAutumn: { label: 'Stockholm · wide · autumn rain', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-autumn-rain.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
-  stockholmWideWinter: { label: 'Stockholm · wide · winter snow', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-winter-snow.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
-  stockholmPortrait: { label: 'Stockholm · portrait 2:3', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-portrait-evening.png', imageFit: 'contain', imagePosition: 'center center', defaultGeometry: { x: 430, y: 230, w: 300, h: 450 } },
-  stockholmCompact: { label: 'Stockholm · compact', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-compact-evening.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 40, y: 1080, w: 360, h: 140 } }
+  stockholmWideEvening: { label: 'Stockholm · wide · evening', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-evening-tight.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmWideSummer: { label: 'Stockholm · wide · summer', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-summer-tight.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmWideAutumn: { label: 'Stockholm · wide · autumn rain', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-autumn-rain-tight.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmWideWinter: { label: 'Stockholm · wide · winter snow', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-winter-snow-tight.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmPortrait: { label: 'Stockholm · portrait 2:3', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-portrait-evening-tight.png', imageFit: 'contain', imagePosition: 'center center', defaultGeometry: { x: 430, y: 230, w: 300, h: 450 } },
+  stockholmCompact: { label: 'Stockholm · compact', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-compact-evening-tight.png', imageFit: 'cover', imagePosition: 'center bottom', defaultGeometry: { x: 40, y: 1080, w: 360, h: 140 } }
 };
 
 export const stylePresets = {

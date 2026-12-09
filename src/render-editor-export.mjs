@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -25,11 +25,17 @@ const modules = Object.values(exported.slots ?? {})
     y: Number(slot.y),
     w: Number(slot.w),
     h: Number(slot.h)
-  }));
+  }))
+  .map(async (module) => {
+    if (!module.asset || module.asset.endsWith("-tight.png")) return module;
+    const tightAsset = module.asset.replace(/\.png$/, "-tight.png");
+    try { await access(tightAsset); return { ...module, asset: tightAsset }; } catch { return module; }
+  });
+const resolvedModules = await Promise.all(modules);
 
 await mkdir(dirname(outputPath), { recursive: true });
 const planPath = `/private/tmp/divoom-module-plan-${process.pid}.json`;
-await writeFile(planPath, JSON.stringify({ modules }, null, 2));
+await writeFile(planPath, JSON.stringify({ modules: resolvedModules }, null, 2));
 
 const swiftBinary = `/private/tmp/divoom-render-modular-${process.pid}`;
 const swiftSource = resolve(projectRoot, "src/render-pixel-stockholm.swift");
@@ -42,7 +48,7 @@ const swiftEnv = {
 try {
   execFileSync("swiftc", [swiftSource, "-o", swiftBinary], { cwd: projectRoot, env: swiftEnv, stdio: "inherit" });
   execFileSync(swiftBinary, [backgroundPath, outputPath, snapshotPath, "no-clock", planPath], { cwd: projectRoot, env: swiftEnv, stdio: "inherit" });
-  console.log(JSON.stringify({ ok: true, exportPath, outputPath, modules: modules.length }, null, 2));
+  console.log(JSON.stringify({ ok: true, exportPath, outputPath, modules: resolvedModules.length }, null, 2));
 } finally {
   await unlink(planPath).catch(() => {});
   await unlink(swiftBinary).catch(() => {});

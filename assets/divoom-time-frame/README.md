@@ -28,6 +28,10 @@ The iOS-style calendar is rendered by the editor as a live preview module. Its
 device rasterization will be added to the validated render pipeline before it
 is marked device-ready.
 
+`*-tight.png` variants are deterministic alpha-cropped versions of the
+generated scenes. They remove transparent canvas padding while preserving the
+original scene assets for reference.
+
 Until that renderer is implemented, the portal intentionally blocks applying
 `image` and `calendar` modules to the device. This prevents a background-only
 screen from replacing a design while silently dropping its visual modules.
