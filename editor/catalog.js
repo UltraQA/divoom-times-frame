@@ -3,7 +3,8 @@ export const widgetLibrary = {
   nas: { label: 'NAS', type: 'nas', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 20 },
   time: { label: 'Часы', type: 'time', defaultRefreshSeconds: 1, defaultFontId: 144, defaultFontSize: 96 },
   date: { label: 'Дата', type: 'date', defaultRefreshSeconds: 60, defaultFontId: 144, defaultFontSize: 28 },
-  calendar: { label: 'Календарь iOS', type: 'calendar', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 18, defaultGeometry: { x: 42, y: 310, w: 250, h: 220 } },
+  calendar: { label: 'Календарь iOS · square', type: 'calendar', variant: 'square', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 18, defaultGeometry: { x: 42, y: 310, w: 250, h: 220 } },
+  calendarWide: { label: 'Календарь iOS · wide', type: 'calendar', variant: 'wide', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 18, defaultGeometry: { x: 30, y: 310, w: 740, h: 190 } },
   stocks: { label: 'Акции', type: 'stocks', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
   fxCrypto: { label: 'Валюты / крипто', type: 'fxCrypto', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
   marketSummary: { label: 'Market Summary', type: 'marketSummary', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 24 }
