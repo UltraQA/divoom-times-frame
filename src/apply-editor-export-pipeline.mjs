@@ -24,13 +24,14 @@ const baseItem = (item_id, disp, font, size, x, y, w, h, color) => ({ item_id, d
 const time = slots.time ?? { x: 40, y: 128, w: 360, h: 120, fontId: 144, fontSize: 100 };
 const date = slots.date ?? { x: 42, y: 248, w: 340, h: 46, fontId: 98, fontSize: 35 };
 const dateScale = Math.min(1, date.w / 340);
-const itemList = [
-  baseItem("live_time_main", 4, time.fontId ?? 144, time.fontSize ?? 96, time.x, time.y, time.w, time.h, "#F5F7FA"),
+const itemList = [];
+if (slots.time?.visible !== false) itemList.push(baseItem("live_time_main", 4, time.fontId ?? 144, time.fontSize ?? 96, time.x, time.y, time.w, time.h, "#F5F7FA"));
+if (slots.date?.visible !== false) itemList.push(
   baseItem("live_week_main", 37, date.fontId ?? 144, date.fontSize ?? 28, date.x, date.y, Math.round(68 * dateScale), date.h, "#F5F7FA"),
   baseItem("live_month_main", 194, date.fontId ?? 144, date.fontSize ?? 28, date.x + Math.round(98 * dateScale), date.y, Math.round(68 * dateScale), date.h, "#F5F7FA"),
   baseItem("live_day_main", 8, date.fontId ?? 144, date.fontSize ?? 28, date.x + Math.round(178 * dateScale), date.y, Math.round(42 * dateScale), date.h, "#F5F7FA"),
   baseItem("live_year_main", 7, date.fontId ?? 144, date.fontSize ?? 28, date.x + Math.round(244 * dateScale), date.y, Math.round(96 * dateScale), date.h, "#F5F7FA")
-];
+);
 
 const transport = new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL("../node_modules/mcp-divoom-lan/dist/index.js", import.meta.url))], env: { ...process.env, DIVOOM_DEVICE_HOST: process.env.DIVOOM_DEVICE_HOST ?? "192.168.0.74", DIVOOM_DEVICE_PORT: process.env.DIVOOM_DEVICE_PORT ?? "9000", DIVOOM_DEVICE_MODEL: process.env.DIVOOM_DEVICE_MODEL ?? "timesframe", DIVOOM_TIMEOUT_MS: process.env.DIVOOM_TIMEOUT_MS ?? "10000" } });
 const client = new Client({ name: "divoom-api-editor-apply-pipeline", version: "0.1.0" });

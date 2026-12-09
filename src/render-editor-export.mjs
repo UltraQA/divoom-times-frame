@@ -15,8 +15,11 @@ const outputPath = resolve(process.argv[3] ?? "data/editor-renders/modular-previ
 const exported = JSON.parse(await readFile(exportPath, "utf8"));
 const backgroundPath = resolve(projectRoot, exported.background ?? "assets/divoom-time-frame/pixel/background-no-city.png");
 const snapshotPath = resolve(projectRoot, "data/latest.json");
+const visibleSlots = Object.entries(exported.slots ?? {})
+  .filter(([, slot]) => slot?.visible !== false)
+  .map(([id]) => id);
 const modules = Object.values(exported.slots ?? {})
-  .filter((slot) => ["image", "calendar"].includes(slot?.type))
+  .filter((slot) => slot?.visible !== false && ["image", "calendar"].includes(slot?.type))
   .map((slot) => ({
     type: slot.type,
     asset: slot.asset ? resolve(projectRoot, slot.asset) : null,
@@ -35,7 +38,7 @@ const resolvedModules = await Promise.all(modules);
 
 await mkdir(dirname(outputPath), { recursive: true });
 const planPath = `/private/tmp/divoom-module-plan-${process.pid}.json`;
-await writeFile(planPath, JSON.stringify({ modules: resolvedModules }, null, 2));
+await writeFile(planPath, JSON.stringify({ modules: resolvedModules, visibleSlots }, null, 2));
 
 const swiftBinary = `/private/tmp/divoom-render-modular-${process.pid}`;
 const swiftSource = resolve(projectRoot, "src/render-pixel-stockholm.swift");

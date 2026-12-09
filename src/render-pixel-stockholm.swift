@@ -36,13 +36,25 @@ struct ImageModule: Decodable {
 
 struct ModulePlan: Decodable {
     let modules: [ImageModule]
+    let visibleSlots: [String]?
 }
+
+var plannedVisibleSlots: Set<String> = []
+var hasVisibilityPlan = false
 
 func loadModules() -> [ImageModule] {
     guard !modulesPath.isEmpty,
           let data = FileManager.default.contents(atPath: modulesPath),
           let plan = try? JSONDecoder().decode(ModulePlan.self, from: data) else { return [] }
+    if let visibleSlots = plan.visibleSlots {
+        plannedVisibleSlots = Set(visibleSlots)
+        hasVisibilityPlan = true
+    }
     return plan.modules
+}
+
+func slotIsVisible(_ id: String) -> Bool {
+    !hasVisibilityPlan || plannedVisibleSlots.contains(id)
 }
 
 func loadSnapshot() -> Snapshot {
@@ -235,15 +247,21 @@ let time = formatter.string(from: Date())
 formatter.dateFormat = "EEE, MMM dd, yyyy"
 let date = formatter.string(from: Date()).uppercased()
 
-draw("↓  —", x: 180, y: 1240, size: 22, color: cyan, bold: true)
-draw("↑  —", x: 180, y: 1215, size: 22, color: cyan, bold: true)
-draw("ONLINE", x: 555, y: 1240, size: 22, color: green, bold: true)
-draw("0.00 TB / 0.00 TB (0.00%)", x: 555, y: 1215, size: 18, color: muted)
+if slotIsVisible("network") {
+    draw("↓  —", x: 180, y: 1240, size: 22, color: cyan, bold: true)
+    draw("↑  —", x: 180, y: 1215, size: 22, color: cyan, bold: true)
+}
+if slotIsVisible("nas") {
+    draw("ONLINE", x: 555, y: 1240, size: 22, color: green, bold: true)
+    draw("0.00 TB / 0.00 TB (0.00%)", x: 555, y: 1215, size: 18, color: muted)
+}
 
-if includesStaticClock {
+if includesStaticClock && slotIsVisible("time") {
     draw(time, x: 24, y: 1045, size: 72, color: white, bold: true)
+}
+if includesStaticClock && slotIsVisible("date") {
     draw(date, x: 42, y: 1005, size: 34, color: white, bold: true)
-} else {
+} else if !includesStaticClock && slotIsVisible("date") {
     // Static punctuation between live date elements: SAT, DEC 05, 2026.
     draw(",", x: 116, y: 1005, size: 28, color: white, bold: true)
     draw(",", x: 270, y: 1005, size: 28, color: white, bold: true)
@@ -266,14 +284,20 @@ for module in loadModules() {
     else { drawImageModule(module) }
 }
 
-drawRows(snapshot.stocks, x: 30, rightX: 374, y: 800, color: green)
-drawRows(snapshot.fxCrypto, x: 438, rightX: 770, y: 800, color: green)
+if slotIsVisible("stocks") {
+    drawRows(snapshot.stocks, x: 30, rightX: 374, y: 800, color: green)
+}
+if slotIsVisible("fxCrypto") {
+    drawRows(snapshot.fxCrypto, x: 438, rightX: 770, y: 800, color: green)
+}
 
-for (index, row) in snapshot.marketSummary.prefix(3).enumerated() {
-    let x = 58 + CGFloat(index) * 250
-    draw(row.name ?? row.symbol, x: x, y: 355, size: 24, color: white, bold: true)
-    draw(value(row), x: x, y: 322, size: 30, color: white, bold: true)
-    draw(change(row), x: x, y: 290, size: 22, color: green, bold: true)
+if slotIsVisible("marketSummary") {
+    for (index, row) in snapshot.marketSummary.prefix(3).enumerated() {
+        let x = 58 + CGFloat(index) * 250
+        draw(row.name ?? row.symbol, x: x, y: 355, size: 24, color: white, bold: true)
+        draw(value(row), x: x, y: 322, size: 30, color: white, bold: true)
+        draw(change(row), x: x, y: 290, size: 22, color: green, bold: true)
+    }
 }
 
 image.unlockFocus()
