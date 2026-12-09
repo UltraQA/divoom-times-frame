@@ -1,0 +1,13 @@
+{
+  "id": "stockholm-image-widgets-v1",
+  "canvas": { "width": 800, "height": 1280 },
+  "backgroundPolicy": "independent-background",
+  "variants": [
+    { "id": "wide-evening", "asset": "../stockholm-wide-evening.png", "aspect": "12:1", "recommendedGeometry": [0, 1080, 800, 180], "season": "evening" },
+    { "id": "wide-summer", "asset": "../stockholm-wide-summer.png", "aspect": "12:1", "recommendedGeometry": [0, 1080, 800, 180], "season": "summer" },
+    { "id": "wide-autumn-rain", "asset": "../stockholm-wide-autumn-rain.png", "aspect": "12:1", "recommendedGeometry": [0, 1080, 800, 180], "season": "autumn-rain" },
+    { "id": "wide-winter-snow", "asset": "../stockholm-wide-winter-snow.png", "aspect": "12:1", "recommendedGeometry": [0, 1080, 800, 180], "season": "winter-snow" },
+    { "id": "portrait-evening", "asset": "../stockholm-portrait-evening.png", "aspect": "2:3", "recommendedGeometry": [430, 230, 300, 450], "season": "evening" },
+    { "id": "compact-evening", "asset": "../stockholm-compact-evening.png", "aspect": "18:7", "recommendedGeometry": [40, 1080, 360, 140], "season": "evening" }
+  ]
+}

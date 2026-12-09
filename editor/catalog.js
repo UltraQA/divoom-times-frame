@@ -3,9 +3,19 @@ export const widgetLibrary = {
   nas: { label: 'NAS', type: 'nas', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 20 },
   time: { label: 'Часы', type: 'time', defaultRefreshSeconds: 1, defaultFontId: 144, defaultFontSize: 96 },
   date: { label: 'Дата', type: 'date', defaultRefreshSeconds: 60, defaultFontId: 144, defaultFontSize: 28 },
+  calendar: { label: 'Календарь iOS', type: 'calendar', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 18, defaultGeometry: { x: 42, y: 310, w: 250, h: 220 } },
   stocks: { label: 'Акции', type: 'stocks', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
-  fxCrypto: { label: 'Валюты / крипто', type: 'fxCrypto', defaultRefreshSeconds: 300, defaultFontId: 144, defaultFontSize: 36 },
+  fxCrypto: { label: 'Валюты / крипто', type: 'fxCrypto', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
   marketSummary: { label: 'Market Summary', type: 'marketSummary', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 24 }
+};
+
+export const imageWidgetLibrary = {
+  stockholmWideEvening: { label: 'Stockholm · wide · evening', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-evening.png', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmWideSummer: { label: 'Stockholm · wide · summer', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-summer.png', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmWideAutumn: { label: 'Stockholm · wide · autumn rain', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-autumn-rain.png', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmWideWinter: { label: 'Stockholm · wide · winter snow', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-wide-winter-snow.png', defaultGeometry: { x: 0, y: 1080, w: 800, h: 180 } },
+  stockholmPortrait: { label: 'Stockholm · portrait 2:3', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-portrait-evening.png', defaultGeometry: { x: 430, y: 230, w: 300, h: 450 } },
+  stockholmCompact: { label: 'Stockholm · compact', type: 'image', previewRole: 'stockholm', asset: 'assets/divoom-time-frame/stockholm-compact-evening.png', defaultGeometry: { x: 40, y: 1080, w: 360, h: 140 } }
 };
 
 export const stylePresets = {
@@ -16,8 +26,8 @@ export const stylePresets = {
 };
 
 export const backgroundCatalog = {
-  pixel: { label: 'Пиксельный Stockholm', path: 'themes/pixel-stockholm/assets/pixel-stockholm-live-time-bg-v3.jpg', deviceReady: true },
-  cartoon: { label: 'Мультяшный city', path: 'themes/pixel-stockholm/assets/pixel-stockholm-bg-no-cat.jpg', deviceReady: true },
+  pixel: { label: 'Пиксельный background-only', path: 'assets/divoom-time-frame/pixel/background-no-city.png', deviceReady: true },
+  cartoon: { label: 'Мультяшный background-only', path: 'assets/divoom-time-frame/cartoon/background-no-city.png', deviceReady: true },
   sciFi: { label: 'Sci-Fi grid', path: 'assets/daily-brief-bg.jpg', deviceReady: true },
   minimal: { label: 'Минималистичный dark', path: 'assets/daily-brief-bg.jpg', deviceReady: true },
   divoomPixel: { label: 'Divoom Pixel · v1', path: 'assets/divoom-time-frame/pixel/background.jpg', deviceReady: true },
@@ -37,7 +47,8 @@ const variantBase = {
   network: { label: 'Сеть', category: 'network', type: 'network', geometry: { x: 145, y: 24, w: 330, h: 62 }, size: 20, refreshSeconds: 10, previewData: '↓ 52.4 Mb/s · ↑ 318.7 Mb/s' },
   nas: { label: 'NAS', category: 'nas', type: 'nas', geometry: { x: 500, y: 24, w: 255, h: 62 }, size: 20, refreshSeconds: 3600, previewData: 'ONLINE · 7.2 TB / 12.0 TB' },
   stocks: { label: 'Акции', category: 'stocks', type: 'stocks', geometry: { x: 28, y: 410, w: 360, h: 365 }, size: 36, refreshSeconds: 18000, previewData: 'NVDA · $138.81' },
-  fxCrypto: { label: 'Валюты / крипто', category: 'fxCrypto', type: 'fxCrypto', geometry: { x: 412, y: 410, w: 360, h: 365 }, size: 36, refreshSeconds: 300, previewData: 'EUR/SEK · 11.24 kr' },
+  calendar: { label: 'Календарь iOS', category: 'calendar', type: 'calendar', geometry: { x: 42, y: 310, w: 250, h: 220 }, size: 18, refreshSeconds: 3600, previewData: 'DECEMBER · 9' },
+  fxCrypto: { label: 'Валюты / крипто', category: 'fxCrypto', type: 'fxCrypto', geometry: { x: 412, y: 410, w: 360, h: 365 }, size: 36, refreshSeconds: 18000, previewData: 'EUR/SEK · 11.24 kr' },
   marketSummary: { label: 'Market Summary', category: 'marketSummary', type: 'marketSummary', geometry: { x: 30, y: 895, w: 740, h: 235 }, size: 24, refreshSeconds: 18000, previewData: 'OMX30 · S&P 500 · NASDAQ' }
 };
 export const widgetVariantCatalog = Object.entries(variantBase).flatMap(([widgetType, base]) => widgetVariantStyles.map(style => ({
@@ -62,7 +73,7 @@ export const screenTemplates = {
     label: 'Pixel Stockholm', styleId: 'pixel', slots: {
       network:{x:145,y:24,w:330,h:62,refreshSeconds:10,fontId:144,fontSize:20,visible:true,locked:false}, nas:{x:500,y:24,w:255,h:62,refreshSeconds:3600,fontId:144,fontSize:20,visible:true,locked:false},
       time:{x:40,y:128,w:360,h:120,refreshSeconds:1,fontId:144,fontSize:100,visible:true,locked:false}, date:{x:42,y:248,w:340,h:46,refreshSeconds:60,fontId:98,fontSize:35,visible:true,locked:false},
-      stocks:{x:28,y:410,w:360,h:365,refreshSeconds:18000,fontId:144,fontSize:36,visible:true,locked:false}, fxCrypto:{x:412,y:410,w:360,h:365,refreshSeconds:300,fontId:144,fontSize:36,visible:true,locked:false},
+      stocks:{x:28,y:410,w:360,h:365,refreshSeconds:18000,fontId:144,fontSize:36,visible:true,locked:false}, fxCrypto:{x:412,y:410,w:360,h:365,refreshSeconds:18000,fontId:144,fontSize:36,visible:true,locked:false},
       marketSummary:{x:30,y:895,w:740,h:235,refreshSeconds:18000,fontId:144,fontSize:24,visible:true,locked:false}
     }
   },
@@ -70,7 +81,7 @@ export const screenTemplates = {
     label: 'Sci-Fi Dashboard', styleId: 'sciFi', slots: {
       network:{x:24,y:24,w:360,h:72,refreshSeconds:10,fontId:102,fontSize:22,visible:true,locked:false}, nas:{x:416,y:24,w:360,h:72,refreshSeconds:3600,fontId:102,fontSize:22,visible:true,locked:false},
       time:{x:90,y:150,w:620,h:150,refreshSeconds:1,fontId:102,fontSize:104,visible:true,locked:false}, date:{x:180,y:310,w:440,h:48,refreshSeconds:60,fontId:102,fontSize:30,visible:true,locked:false},
-      stocks:{x:24,y:410,w:366,h:360,refreshSeconds:18000,fontId:102,fontSize:34,visible:true,locked:false}, fxCrypto:{x:410,y:410,w:366,h:360,refreshSeconds:300,fontId:102,fontSize:34,visible:true,locked:false},
+      stocks:{x:24,y:410,w:366,h:360,refreshSeconds:18000,fontId:102,fontSize:34,visible:true,locked:false}, fxCrypto:{x:410,y:410,w:366,h:360,refreshSeconds:18000,fontId:102,fontSize:34,visible:true,locked:false},
       marketSummary:{x:24,y:850,w:752,h:250,refreshSeconds:18000,fontId:102,fontSize:26,visible:true,locked:false}
     }
   },
@@ -78,7 +89,7 @@ export const screenTemplates = {
     label: 'Спокойный Dashboard', styleId: 'calm', slots: {
       network:{x:32,y:32,w:350,h:64,refreshSeconds:10,fontId:66,fontSize:20,visible:true,locked:false}, nas:{x:418,y:32,w:350,h:64,refreshSeconds:3600,fontId:66,fontSize:20,visible:true,locked:false},
       time:{x:100,y:160,w:600,h:130,refreshSeconds:1,fontId:66,fontSize:92,visible:true,locked:false}, date:{x:200,y:300,w:400,h:48,refreshSeconds:60,fontId:66,fontSize:28,visible:true,locked:false},
-      stocks:{x:32,y:420,w:350,h:350,refreshSeconds:18000,fontId:66,fontSize:32,visible:true,locked:false}, fxCrypto:{x:418,y:420,w:350,h:350,refreshSeconds:300,fontId:66,fontSize:32,visible:true,locked:false},
+      stocks:{x:32,y:420,w:350,h:350,refreshSeconds:18000,fontId:66,fontSize:32,visible:true,locked:false}, fxCrypto:{x:418,y:420,w:350,h:350,refreshSeconds:18000,fontId:66,fontSize:32,visible:true,locked:false},
       marketSummary:{x:32,y:850,w:736,h:220,refreshSeconds:18000,fontId:66,fontSize:24,visible:true,locked:false}
     }
   }

@@ -14,6 +14,12 @@ await mkdir(backupDir, { recursive: true });
 const backupPath = resolve(backupDir, `${new Date().toISOString().replaceAll(/[:.]/g, "-")}-clock-${clockId}.json`);
 
 const slots = exported.slots ?? {};
+const unsupportedModules = Object.entries(slots)
+  .filter(([, slot]) => ["image", "calendar"].includes(slot?.type))
+  .map(([id]) => id);
+if (unsupportedModules.length) {
+  throw new Error(`Device rasterization is not ready for modules: ${unsupportedModules.join(", ")}. Save the design, but do not apply it yet.`);
+}
 const baseItem = (item_id, disp, font, size, x, y, w, h, color) => ({ item_id, disp, font, size, x, y, w, h, alig: 4, sep: 0, angle: 0, hier: 0, transp: 100, animation: 0, image_id: 0, image_addr: "", color_1: color, color_2: "#000000" });
 const time = slots.time ?? { x: 40, y: 128, w: 360, h: 120, fontId: 144, fontSize: 100 };
 const date = slots.date ?? { x: 42, y: 248, w: 340, h: 46, fontId: 98, fontSize: 35 };

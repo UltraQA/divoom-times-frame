@@ -16,3 +16,18 @@
 - `layers/text-slots.svg` — независимые текстовые слоты для live-данных.
 
 `manifest.json` содержит порядок слоёв, safe areas, токены стиля и соответствие слоёв компонентам SwiftUI. SVG-слои намеренно оставлены отдельными, чтобы их можно было импортировать и редактировать по одному.
+
+## Модульные сцены
+
+Backgrounds and image widgets are intentionally separate. The `pixel` and
+`cartoon` `background-no-city.png` files contain no Stockholm skyline; the
+Stockholm scenes in this directory are independent transparent modules that
+can be resized and placed anywhere in the editor.
+
+The iOS-style calendar is rendered by the editor as a live preview module. Its
+device rasterization will be added to the validated render pipeline before it
+is marked device-ready.
+
+Until that renderer is implemented, the portal intentionally blocks applying
+`image` and `calendar` modules to the device. This prevents a background-only
+screen from replacing a design while silently dropping its visual modules.
