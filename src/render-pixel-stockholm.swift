@@ -131,6 +131,7 @@ func drawImageModule(_ module: ImageModule) {
     let targetAspect = target.width / max(target.height, 1)
     let fit = module.imageFit ?? "contain"
     var destination = target
+    var sourceRect = NSRect(origin: .zero, size: image.size)
     if fit == "contain" {
         if sourceAspect > targetAspect {
             let height = target.width / sourceAspect
@@ -141,8 +142,16 @@ func drawImageModule(_ module: ImageModule) {
             destination.origin.x += (target.width - width) / 2
             destination.size.width = width
         }
+    } else if fit == "cover" {
+        if sourceAspect > targetAspect {
+            sourceRect.size.width = image.size.height * targetAspect
+            sourceRect.origin.x = (image.size.width - sourceRect.width) / 2
+        } else {
+            sourceRect.size.height = image.size.width / targetAspect
+            sourceRect.origin.y = 0
+        }
     }
-    image.draw(in: destination, from: .zero, operation: .sourceOver, fraction: 1)
+    image.draw(in: destination, from: sourceRect, operation: .sourceOver, fraction: 1)
 }
 
 func drawCalendarModule(_ module: ImageModule) {
