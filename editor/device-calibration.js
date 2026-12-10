@@ -9,6 +9,7 @@ export const deviceCalibration = {
 export const fallbackCalibration = { label: 'Generic Divoom approximation', factor: 0.5 };
 
 export function calibrationFor(widgetId, block) {
+  if (block?.type === 'weather') return { label: 'Weather calibrated in device pixels', factor: 1 };
   const disp = { time: 4, date: 37 }[widgetId] ?? null;
   return deviceCalibration[`${disp}:${block.fontId}`] ?? fallbackCalibration;
 }
