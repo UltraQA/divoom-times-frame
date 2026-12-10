@@ -260,9 +260,9 @@ func drawWeatherModule(_ module: ImageModule) {
     let variant = module.variant ?? "square"
     let style = module.weatherStyle ?? "pixel"
     let size = CGFloat(module.fontSize ?? 22)
-    let titleColor = style == "calm" ? amber : (style == "minimal" ? white : cyan)
-    let accentColor = style == "minimal" ? NSColor(calibratedRed: 0.49, green: 0.84, blue: 1.0, alpha: 1) : (style == "calm" ? NSColor(calibratedRed: 0.56, green: 0.85, blue: 0.96, alpha: 1) : amber)
-    let secondaryColor = style == "calm" ? NSColor(calibratedRed: 0.65, green: 0.73, blue: 0.78, alpha: 1) : muted
+    let titleColor = style == "calm" ? amber : (style == "minimal" ? white : (style == "terminal" ? NSColor(calibratedRed: 0.39, green: 0.85, blue: 1.0, alpha: 1) : (style == "cartoon" ? NSColor(calibratedRed: 1.0, green: 0.62, blue: 0.41, alpha: 1) : cyan)))
+    let accentColor = style == "minimal" ? NSColor(calibratedRed: 0.49, green: 0.84, blue: 1.0, alpha: 1) : (style == "calm" ? NSColor(calibratedRed: 0.56, green: 0.85, blue: 0.96, alpha: 1) : (style == "terminal" ? green : (style == "cartoon" ? amber : amber)))
+    let secondaryColor = style == "calm" ? NSColor(calibratedRed: 0.65, green: 0.73, blue: 0.78, alpha: 1) : (style == "terminal" ? NSColor(calibratedRed: 0.55, green: 0.85, blue: 0.76, alpha: 1) : (style == "cartoon" ? NSColor(calibratedRed: 0.56, green: 0.85, blue: 0.96, alpha: 1) : muted))
     draw("STOCKHOLM", x: x + 12, y: y + height - size - 12, size: size, color: titleColor, bold: true)
     if variant == "forecast" {
         let columns = ["THU", "FRI", "SAT"]

@@ -8,6 +8,8 @@ export const widgetLibrary = {
   weatherSquare: { label: 'Погода · square · Pixel Stockholm', type: 'weather', variant: 'square', weatherStyle: 'pixel', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 30, defaultGeometry: { x: 30, y: 300, w: 260, h: 220 } },
   weatherWide: { label: 'Погода · wide · Nordic Minimal', type: 'weather', variant: 'wide', weatherStyle: 'minimal', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 30, defaultGeometry: { x: 30, y: 300, w: 740, h: 150 } },
   weatherForecast: { label: 'Погода · forecast · Calm Nordic', type: 'weather', variant: 'forecast', weatherStyle: 'calm', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 30, defaultGeometry: { x: 30, y: 300, w: 740, h: 220 } },
+  weatherTerminal: { label: 'Погода · wide · Weather Terminal', type: 'weather', variant: 'wide', weatherStyle: 'terminal', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 30, defaultGeometry: { x: 30, y: 300, w: 740, h: 150 } },
+  weatherCartoon: { label: 'Погода · square · Cartoon Weather', type: 'weather', variant: 'square', weatherStyle: 'cartoon', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 30, defaultGeometry: { x: 30, y: 300, w: 260, h: 220 } },
   stocks: { label: 'Акции', type: 'stocks', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
   fxCrypto: { label: 'Валюты / крипто', type: 'fxCrypto', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
   marketSummary: { label: 'Market Summary', type: 'marketSummary', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 24 }
