@@ -26,6 +26,7 @@ let modulesPath = args.count > 5 ? args[5] : ""
 
 struct ImageModule: Decodable {
     let type: String
+    let variant: String?
     let asset: String?
     let fontId: Int?
     let fontSize: Double?
@@ -250,6 +251,38 @@ func drawCalendarModule(_ module: ImageModule) {
     }
 }
 
+func drawWeatherModule(_ module: ImageModule) {
+    let x = CGFloat(module.x)
+    let y = 1280 - CGFloat(module.y + module.h)
+    let width = CGFloat(module.w)
+    let height = CGFloat(module.h)
+    let variant = module.variant ?? "square"
+    let size = CGFloat(module.fontSize ?? 22)
+    draw("STOCKHOLM", x: x + 12, y: y + height - size - 12, size: size, color: cyan, bold: true)
+    if variant == "forecast" {
+        let columns = ["THU", "FRI", "SAT"]
+        let values = ["+4 C", "+6 C", "+3 C"]
+        let cellWidth = width / 3
+        for index in 0..<3 {
+            let center = x + (CGFloat(index) + 0.5) * cellWidth
+            draw(columns[index], x: center - 20, y: y + height - size * 2.8, size: max(10, size * 0.62), color: cyan, bold: true)
+            draw(values[index], x: center - 24, y: y + height / 2 - 4, size: max(12, size * 0.9), color: white, bold: true)
+        }
+        return
+    }
+    if variant == "wide" {
+        draw("+4 C", x: x + 18, y: y + height / 2 - 8, size: max(20, size * 1.8), color: white, bold: true)
+        draw("PARTLY CLOUDY", x: x + width * 0.42, y: y + height / 2 + 6, size: max(12, size * 0.72), color: white, bold: true)
+        draw("FEELS +2 C  HUM 72%  WIND 4 m/s", x: x + width * 0.42, y: y + height / 2 - 18, size: max(9, size * 0.48), color: muted)
+        draw("H +6 C", x: x + width - 95, y: y + height / 2 + 6, size: max(10, size * 0.56), color: green, bold: true)
+        draw("L +1 C", x: x + width - 95, y: y + height / 2 - 18, size: max(10, size * 0.56), color: amber, bold: true)
+        return
+    }
+    draw("+4 C", x: x + width / 2 - 38, y: y + height / 2, size: max(20, size * 1.8), color: white, bold: true)
+    draw("PARTLY CLOUDY", x: x + 28, y: y + 42, size: max(10, size * 0.62), color: white, bold: true)
+    draw("FEELS +2 C  H +6 C  L +1 C", x: x + 20, y: y + 20, size: max(8, size * 0.42), color: muted)
+}
+
 func value(_ quote: Quote?) -> String {
     let symbol = quote?.symbol ?? ""
     let isSek = symbol.contains("SEK") || ["VOLV.B", "SAAB.B", "INVE.A"].contains(symbol)
@@ -334,6 +367,7 @@ func drawRows(_ rows: [Quote], x: CGFloat, rightX: CGFloat, y: CGFloat, color: N
 
 for module in loadModules() {
     if module.type == "calendar" { drawCalendarModule(module) }
+    else if module.type == "weather" { drawWeatherModule(module) }
     else { drawImageModule(module) }
 }
 

@@ -19,9 +19,10 @@ const visibleSlots = Object.entries(exported.slots ?? {})
   .filter(([, slot]) => slot?.visible !== false)
   .map(([id]) => id);
 const modules = Object.values(exported.slots ?? {})
-  .filter((slot) => slot?.visible !== false && ["image", "calendar"].includes(slot?.type))
+  .filter((slot) => slot?.visible !== false && ["image", "calendar", "weather"].includes(slot?.type))
   .map((slot) => ({
     type: slot.type,
+    variant: slot.variant,
     asset: slot.asset ? resolve(projectRoot, slot.asset) : null,
     fontId: slot.fontId,
     fontSize: slot.fontSize,
