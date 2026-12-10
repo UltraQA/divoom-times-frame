@@ -23,6 +23,7 @@ const modules = Object.values(exported.slots ?? {})
   .map((slot) => ({
     type: slot.type,
     variant: slot.variant,
+    weatherStyle: slot.weatherStyle,
     asset: slot.asset ? resolve(projectRoot, slot.asset) : null,
     fontId: slot.fontId,
     fontSize: slot.fontSize,

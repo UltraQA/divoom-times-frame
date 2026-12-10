@@ -5,9 +5,9 @@ export const widgetLibrary = {
   date: { label: 'Дата', type: 'date', defaultRefreshSeconds: 60, defaultFontId: 144, defaultFontSize: 28 },
   calendar: { label: 'Календарь iOS · square', type: 'calendar', variant: 'square', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 18, defaultGeometry: { x: 42, y: 310, w: 250, h: 220 } },
   calendarWide: { label: 'Календарь iOS · wide', type: 'calendar', variant: 'wide', defaultRefreshSeconds: 3600, defaultFontId: 144, defaultFontSize: 18, defaultGeometry: { x: 30, y: 310, w: 740, h: 190 } },
-  weatherSquare: { label: 'Погода · square', type: 'weather', variant: 'square', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 22, defaultGeometry: { x: 30, y: 300, w: 260, h: 220 } },
-  weatherWide: { label: 'Погода · wide', type: 'weather', variant: 'wide', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 22, defaultGeometry: { x: 30, y: 300, w: 740, h: 150 } },
-  weatherForecast: { label: 'Погода · forecast panel', type: 'weather', variant: 'forecast', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 22, defaultGeometry: { x: 30, y: 300, w: 740, h: 220 } },
+  weatherSquare: { label: 'Погода · square · Pixel Stockholm', type: 'weather', variant: 'square', weatherStyle: 'pixel', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 22, defaultGeometry: { x: 30, y: 300, w: 260, h: 220 } },
+  weatherWide: { label: 'Погода · wide · Nordic Minimal', type: 'weather', variant: 'wide', weatherStyle: 'minimal', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 22, defaultGeometry: { x: 30, y: 300, w: 740, h: 150 } },
+  weatherForecast: { label: 'Погода · forecast · Calm Nordic', type: 'weather', variant: 'forecast', weatherStyle: 'calm', defaultRefreshSeconds: 1800, defaultFontId: 144, defaultFontSize: 22, defaultGeometry: { x: 30, y: 300, w: 740, h: 220 } },
   stocks: { label: 'Акции', type: 'stocks', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
   fxCrypto: { label: 'Валюты / крипто', type: 'fxCrypto', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 36 },
   marketSummary: { label: 'Market Summary', type: 'marketSummary', defaultRefreshSeconds: 18000, defaultFontId: 144, defaultFontSize: 24 }
