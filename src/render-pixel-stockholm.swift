@@ -25,6 +25,8 @@ struct WeatherSnapshot: Decodable {
     let highC: Double?
     let lowC: Double?
     let condition: String?
+    let humidity: Double?
+    let windSpeedKmh: Double?
     let forecast: [WeatherDay]?
 }
 
@@ -292,6 +294,11 @@ func weatherCondition(_ value: String?) -> String {
     return normalized?.isEmpty == false ? normalized! : "—"
 }
 
+func weatherMetric(_ value: Double?, suffix: String) -> String {
+    guard let value else { return "—" }
+    return "\(Int(value.rounded()))\(suffix)"
+}
+
 func weatherDayLabel(_ date: String, index: Int) -> String {
     let formatter = DateFormatter()
     formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -428,6 +435,8 @@ func drawWeatherModule(_ module: ImageModule) {
     let feelsLike = weatherTemperature(weather?.feelsLikeC)
     let high = weatherTemperature(weather?.highC)
     let low = weatherTemperature(weather?.lowC)
+    let humidity = weatherMetric(weather?.humidity, suffix: "%")
+    let wind = weatherMetric(weather?.windSpeedKmh, suffix: " km/h")
     if variant != "wide" {
         draw(location, x: x + 12, y: y + height - size - 12, size: size, color: titleColor, bold: true)
     }
@@ -448,15 +457,15 @@ func drawWeatherModule(_ module: ImageModule) {
         return
     }
     if variant == "wide" {
-        let wideTitleSize = max(13, size * 0.72)
-        let wideBodySize = max(14, size * 0.76)
+        let wideBodySize = max(14, size * 0.72)
         let wideMetaSize = max(10, size * 0.48)
-        draw(location, x: x + 12, y: y + height - wideTitleSize - 10, size: wideTitleSize, color: titleColor, bold: true)
-        draw(temperature, x: x + 18, y: y + 18, size: max(22, size * 1.55), color: white, bold: true)
-        draw(condition, x: x + width * 0.40, y: y + 42, size: wideBodySize, color: titleColor, bold: true)
-        draw("FEELS \(feelsLike)  H \(high)  L \(low)", x: x + width * 0.40, y: y + 20, size: wideMetaSize, color: secondaryColor)
-        draw("H \(high)", x: x + width - 110, y: y + 42, size: max(12, size * 0.58), color: accentColor, bold: true)
-        draw("L \(low)", x: x + width - 110, y: y + 20, size: max(12, size * 0.58), color: style == "calm" ? amber : accentColor, bold: true)
+        let glyphSize = min(height * 0.56, 52)
+        drawWeatherGlyph(x: x + 14, y: y + height * 0.28, size: glyphSize, color: accentColor, warm: amber)
+        draw(temperature, x: x + 72, y: y + height / 2 - 8, size: max(22, size * 1.55), color: white, bold: true)
+        draw("\(location) · \(condition)", x: x + width * 0.42, y: y + height / 2 + 8, size: wideBodySize, color: titleColor, bold: true)
+        draw("FEELS \(feelsLike)  HUM \(humidity)  WIND \(wind)", x: x + width * 0.42, y: y + height / 2 - 16, size: wideMetaSize, color: secondaryColor)
+        draw("H \(high)", x: x + width - 110, y: y + height / 2 + 8, size: max(12, size * 0.58), color: accentColor, bold: true)
+        draw("L \(low)", x: x + width - 110, y: y + height / 2 - 16, size: max(12, size * 0.58), color: style == "calm" ? amber : accentColor, bold: true)
         return
     }
     let padding = max(12, size * 0.42)
