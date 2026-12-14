@@ -9,6 +9,7 @@
   "refreshSeconds": {
     "network": 10,
     "nas": 3600,
+    "weather": 1800,
     "stocks": 18000,
     "fxCrypto": 18000,
     "marketSummary": 18000
@@ -26,6 +27,14 @@
       "storageUsed": "—",
       "storageAvailable": "—"
     }
+  },
+  "weather": {
+    "location": "Stockholm",
+    "latitude": 59.3293,
+    "longitude": 18.0686,
+    "timezone": "Europe/Stockholm",
+    "provider": "Open-Meteo",
+    "units": "metric"
   },
   "stocks": [
     { "symbol": "NVDA", "name": "NVIDIA" },
@@ -45,6 +54,12 @@
     { "symbol": "IXIC", "lookup": "NASDAQ Composite", "name": "NASDAQ Composite" }
   ],
   "dataSources": {
+    "weather": {
+      "provider": "Open-Meteo Forecast API",
+      "requiresApiKey": false,
+      "refreshSeconds": 1800,
+      "coordinates": { "latitude": 59.3293, "longitude": 18.0686 }
+    },
     "fx": {
       "provider": "ECB Data API",
       "base": "EUR",

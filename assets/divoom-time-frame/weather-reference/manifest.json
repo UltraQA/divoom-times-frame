@@ -1,0 +1,65 @@
+{
+  "id": "weather-reference-pack-v1",
+  "purpose": "swiftui-reference",
+  "canvas": { "width": 1254, "height": 1254 },
+  "background": "transparent",
+  "deviceReady": false,
+  "deviceReadinessReason": "Text and weather values are baked into the reference PNGs; Divoom must render live values through separate slots.",
+  "contentContract": {
+    "location": "Stockholm",
+    "temperature": "18°",
+    "condition": "Partly Cloudy",
+    "highLow": "H 21°  L 13°"
+  },
+  "swiftUI": {
+    "surface": "DashboardWidgetSurface",
+    "frame": "DashboardWidgetFrame",
+    "divider": "DashboardDivider",
+    "icon": "DashboardStatusIcon",
+    "textSlot": "DashboardTextSlot"
+  },
+  "variants": [
+    {
+      "id": "ios-native",
+      "styleId": "ios-native",
+      "asset": "ios-native.png",
+      "swiftUIStyle": "WeatherWidgetStyle.iosNative",
+      "deviceStrategy": "native-text-plus-weather-glyph"
+    },
+    {
+      "id": "glass",
+      "styleId": "glass",
+      "asset": "glass.png",
+      "swiftUIStyle": "WeatherWidgetStyle.glass",
+      "deviceStrategy": "raster-surface-plus-native-text"
+    },
+    {
+      "id": "dark-neon",
+      "styleId": "dark-neon",
+      "asset": "dark-neon.png",
+      "swiftUIStyle": "WeatherWidgetStyle.darkNeon",
+      "deviceStrategy": "native-text-plus-neon-glyph"
+    },
+    {
+      "id": "editorial",
+      "styleId": "editorial",
+      "asset": "editorial.png",
+      "swiftUIStyle": "WeatherWidgetStyle.editorial",
+      "deviceStrategy": "native-text-plus-editorial-glyph"
+    },
+    {
+      "id": "cartoon-3d",
+      "styleId": "cartoon-3d",
+      "asset": "cartoon-3d.png",
+      "swiftUIStyle": "WeatherWidgetStyle.cartoon3D",
+      "deviceStrategy": "raster-glyph-plus-native-text"
+    },
+    {
+      "id": "monochrome",
+      "styleId": "monochrome",
+      "asset": "monochrome.png",
+      "swiftUIStyle": "WeatherWidgetStyle.monochrome",
+      "deviceStrategy": "native-text-plus-monochrome-glyph"
+    }
+  ]
+}

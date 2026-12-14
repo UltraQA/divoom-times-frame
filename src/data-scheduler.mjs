@@ -1,6 +1,7 @@
 import { buildPublicMarketSnapshot } from "./widget-data.mjs";
 import { preserveLastKnownValues, readPreviousSnapshot, snapshotPath, writeSnapshot } from "./snapshot-store.mjs";
 const intervals = {
+  weather: 1800,
   fxCrypto: 18000,
   stocks: 18000,
   marketSummary: 18000
@@ -29,6 +30,7 @@ async function refresh() {
     const snapshot = preserveLastKnownValues(await buildPublicMarketSnapshot({
       now: new Date(now),
       previousSnapshot: previous,
+      includeWeather: due(previous?.weather ? [previous.weather] : [], intervals.weather, now),
       includeFxCrypto: due(previous?.fxCrypto, intervals.fxCrypto, now),
       includeStocks: due(previous?.stocks, intervals.stocks, now),
       includeMarketSummary: due(previous?.marketSummary, intervals.marketSummary, now)

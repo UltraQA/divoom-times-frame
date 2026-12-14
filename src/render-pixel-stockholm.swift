@@ -10,8 +10,27 @@ struct Quote: Decodable {
     let changePercent: Double?
 }
 
+struct WeatherDay: Decodable {
+    let date: String
+    let highC: Double?
+    let lowC: Double?
+    let weatherCode: Int?
+    let condition: String?
+}
+
+struct WeatherSnapshot: Decodable {
+    let location: String?
+    let temperatureC: Double?
+    let feelsLikeC: Double?
+    let highC: Double?
+    let lowC: Double?
+    let condition: String?
+    let forecast: [WeatherDay]?
+}
+
 struct Snapshot: Decodable {
     let generatedAt: String?
+    let weather: WeatherSnapshot?
     let stocks: [Quote]
     let fxCrypto: [Quote]
     let marketSummary: [Quote]
@@ -72,9 +91,9 @@ func slotIsVisible(_ id: String) -> Bool {
 
 func loadSnapshot() -> Snapshot {
     if !snapshotPath.isEmpty, let data = FileManager.default.contents(atPath: snapshotPath), !data.isEmpty {
-        return (try? JSONDecoder().decode(Snapshot.self, from: data)) ?? Snapshot(generatedAt: nil, stocks: [], fxCrypto: [], marketSummary: [])
+        return (try? JSONDecoder().decode(Snapshot.self, from: data)) ?? Snapshot(generatedAt: nil, weather: nil, stocks: [], fxCrypto: [], marketSummary: [])
     }
-    return Snapshot(generatedAt: nil, stocks: [], fxCrypto: [], marketSummary: [])
+    return Snapshot(generatedAt: nil, weather: nil, stocks: [], fxCrypto: [], marketSummary: [])
 }
 
 let snapshot = loadSnapshot()
@@ -252,6 +271,143 @@ func drawCalendarModule(_ module: ImageModule) {
     }
 }
 
+struct WeatherStyleSpec {
+    let title: NSColor
+    let accent: NSColor
+    let secondary: NSColor
+    let temperature: NSColor
+    let surface: NSColor?
+    let border: NSColor?
+    let radius: CGFloat
+}
+
+func weatherTemperature(_ value: Double?) -> String {
+    guard let value else { return "—" }
+    let rounded = Int(value.rounded())
+    return rounded >= 0 ? "+\(rounded) C" : "\(rounded) C"
+}
+
+func weatherCondition(_ value: String?) -> String {
+    let normalized = value?.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+    return normalized?.isEmpty == false ? normalized! : "—"
+}
+
+func weatherDayLabel(_ date: String, index: Int) -> String {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.dateFormat = "yyyy-MM-dd"
+    guard let parsed = formatter.date(from: date) else { return ["TODAY", "TOM", "DAY 3"][min(index, 2)] }
+    formatter.dateFormat = "EEE"
+    return formatter.string(from: parsed).uppercased()
+}
+
+func weatherStyleSpec(_ style: String) -> WeatherStyleSpec {
+    switch style {
+    case "ios-native":
+        return WeatherStyleSpec(
+            title: NSColor(calibratedWhite: 0.06, alpha: 1),
+            accent: NSColor(calibratedRed: 0.96, green: 0.70, blue: 0.02, alpha: 1),
+            secondary: NSColor(calibratedWhite: 0.38, alpha: 1),
+            temperature: NSColor(calibratedWhite: 0.04, alpha: 1),
+            surface: NSColor(calibratedWhite: 1, alpha: 0.92),
+            border: NSColor(calibratedWhite: 0.84, alpha: 1),
+            radius: 20
+        )
+    case "glass":
+        return WeatherStyleSpec(
+            title: white,
+            accent: NSColor(calibratedRed: 1.0, green: 0.83, blue: 0.35, alpha: 1),
+            secondary: NSColor(calibratedRed: 0.90, green: 0.96, blue: 1.0, alpha: 1),
+            temperature: white,
+            surface: NSColor(calibratedRed: 0.26, green: 0.65, blue: 0.94, alpha: 0.42),
+            border: NSColor(calibratedWhite: 1, alpha: 0.72),
+            radius: 20
+        )
+    case "dark-neon":
+        return WeatherStyleSpec(
+            title: white,
+            accent: cyan,
+            secondary: NSColor(calibratedRed: 0.67, green: 0.45, blue: 1.0, alpha: 1),
+            temperature: cyan,
+            surface: NSColor(calibratedRed: 0.03, green: 0.07, blue: 0.13, alpha: 0.94),
+            border: NSColor(calibratedRed: 0.10, green: 0.91, blue: 0.94, alpha: 1),
+            radius: 18
+        )
+    case "editorial":
+        return WeatherStyleSpec(
+            title: NSColor(calibratedRed: 0.14, green: 0.13, blue: 0.12, alpha: 1),
+            accent: NSColor(calibratedRed: 0.73, green: 0.32, blue: 0.20, alpha: 1),
+            secondary: NSColor(calibratedRed: 0.40, green: 0.36, blue: 0.32, alpha: 1),
+            temperature: NSColor(calibratedRed: 0.10, green: 0.08, blue: 0.06, alpha: 1),
+            surface: NSColor(calibratedRed: 1.0, green: 0.98, blue: 0.93, alpha: 0.94),
+            border: NSColor(calibratedRed: 0.73, green: 0.32, blue: 0.20, alpha: 1),
+            radius: 18
+        )
+    case "cartoon-3d":
+        return WeatherStyleSpec(
+            title: NSColor(calibratedWhite: 1, alpha: 1),
+            accent: NSColor(calibratedRed: 1.0, green: 0.82, blue: 0.20, alpha: 1),
+            secondary: NSColor(calibratedRed: 0.90, green: 0.86, blue: 1.0, alpha: 1),
+            temperature: white,
+            surface: NSColor(calibratedRed: 0.52, green: 0.40, blue: 0.90, alpha: 0.92),
+            border: NSColor(calibratedWhite: 1, alpha: 0.76),
+            radius: 28
+        )
+    case "monochrome":
+        return WeatherStyleSpec(
+            title: NSColor(calibratedWhite: 0.02, alpha: 1),
+            accent: NSColor(calibratedWhite: 0.02, alpha: 1),
+            secondary: NSColor(calibratedWhite: 0.02, alpha: 1),
+            temperature: NSColor(calibratedWhite: 0.02, alpha: 1),
+            surface: NSColor(calibratedWhite: 1, alpha: 0.94),
+            border: NSColor(calibratedWhite: 0.02, alpha: 1),
+            radius: 18
+        )
+    default:
+        return WeatherStyleSpec(title: cyan, accent: amber, secondary: muted, temperature: white, surface: nil, border: nil, radius: 0)
+    }
+}
+
+func drawWeatherSurface(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat, spec: WeatherStyleSpec) {
+    guard let surface = spec.surface else { return }
+    let rect = NSRect(x: x, y: y, width: width, height: height)
+    let path = NSBezierPath(roundedRect: rect, xRadius: spec.radius, yRadius: spec.radius)
+    surface.setFill()
+    path.fill()
+    if let border = spec.border {
+        border.setStroke()
+        path.lineWidth = 2
+        path.stroke()
+    }
+}
+
+func drawWeatherGlyph(x: CGFloat, y: CGFloat, size: CGFloat, color: NSColor, warm: NSColor) {
+    let sunCenter = NSPoint(x: x + size * 0.68, y: y + size * 0.62)
+    warm.setFill()
+    NSBezierPath(ovalIn: NSRect(x: sunCenter.x - size * 0.16, y: sunCenter.y - size * 0.16, width: size * 0.32, height: size * 0.32)).fill()
+    color.setStroke()
+    let rays = stride(from: 0.0, to: Double.pi * 2, by: Double.pi / 4)
+    for angle in rays {
+        let inner = size * 0.22
+        let outer = size * 0.31
+        let start = NSPoint(x: sunCenter.x + CGFloat(cos(angle)) * inner, y: sunCenter.y + CGFloat(sin(angle)) * inner)
+        let end = NSPoint(x: sunCenter.x + CGFloat(cos(angle)) * outer, y: sunCenter.y + CGFloat(sin(angle)) * outer)
+        let path = NSBezierPath()
+        path.lineWidth = max(2, size * 0.025)
+        path.move(to: start)
+        path.line(to: end)
+        path.stroke()
+    }
+    color.setFill()
+    let cloud = NSBezierPath()
+    cloud.move(to: NSPoint(x: x + size * 0.18, y: y + size * 0.35))
+    cloud.curve(to: NSPoint(x: x + size * 0.78, y: y + size * 0.35), controlPoint1: NSPoint(x: x + size * 0.22, y: y + size * 0.14), controlPoint2: NSPoint(x: x + size * 0.70, y: y + size * 0.12))
+    cloud.curve(to: NSPoint(x: x + size * 0.48, y: y + size * 0.62), controlPoint1: NSPoint(x: x + size * 0.82, y: y + size * 0.55), controlPoint2: NSPoint(x: x + size * 0.72, y: y + size * 0.70))
+    cloud.curve(to: NSPoint(x: x + size * 0.18, y: y + size * 0.35), controlPoint1: NSPoint(x: x + size * 0.34, y: y + size * 0.72), controlPoint2: NSPoint(x: x + size * 0.16, y: y + size * 0.54))
+    cloud.close()
+    cloud.fill()
+}
+
 func drawWeatherModule(_ module: ImageModule) {
     let x = CGFloat(module.x)
     let y = 1280 - CGFloat(module.y + module.h)
@@ -260,32 +416,58 @@ func drawWeatherModule(_ module: ImageModule) {
     let variant = module.variant ?? "square"
     let style = module.weatherStyle ?? "pixel"
     let size = CGFloat(module.fontSize ?? 22)
-    let titleColor = style == "calm" ? amber : (style == "minimal" ? white : (style == "terminal" ? NSColor(calibratedRed: 0.39, green: 0.85, blue: 1.0, alpha: 1) : (style == "cartoon" ? NSColor(calibratedRed: 1.0, green: 0.62, blue: 0.41, alpha: 1) : cyan)))
-    let accentColor = style == "minimal" ? NSColor(calibratedRed: 0.49, green: 0.84, blue: 1.0, alpha: 1) : (style == "calm" ? NSColor(calibratedRed: 0.56, green: 0.85, blue: 0.96, alpha: 1) : (style == "terminal" ? green : (style == "cartoon" ? amber : amber)))
-    let secondaryColor = style == "calm" ? NSColor(calibratedRed: 0.65, green: 0.73, blue: 0.78, alpha: 1) : (style == "terminal" ? NSColor(calibratedRed: 0.55, green: 0.85, blue: 0.76, alpha: 1) : (style == "cartoon" ? NSColor(calibratedRed: 0.56, green: 0.85, blue: 0.96, alpha: 1) : muted))
-    draw("STOCKHOLM", x: x + 12, y: y + height - size - 12, size: size, color: titleColor, bold: true)
+    let spec = weatherStyleSpec(style)
+    let titleColor = spec.title
+    let accentColor = spec.accent
+    let secondaryColor = spec.secondary
+    drawWeatherSurface(x: x, y: y, width: width, height: height, spec: spec)
+    let weather = snapshot.weather
+    let location = (weather?.location ?? "Stockholm").uppercased()
+    let temperature = weatherTemperature(weather?.temperatureC)
+    let condition = weatherCondition(weather?.condition)
+    let feelsLike = weatherTemperature(weather?.feelsLikeC)
+    let high = weatherTemperature(weather?.highC)
+    let low = weatherTemperature(weather?.lowC)
+    if variant != "wide" {
+        draw(location, x: x + 12, y: y + height - size - 12, size: size, color: titleColor, bold: true)
+    }
     if variant == "forecast" {
-        let columns = ["THU", "FRI", "SAT"]
-        let values = ["+4 C", "+6 C", "+3 C"]
+        let days = Array((weather?.forecast ?? []).prefix(3))
+        let columns = days.enumerated().map { weatherDayLabel($0.element.date, index: $0.offset) }
+        let values = days.map { weatherTemperature($0.highC) }
+        let fallbackColumns = ["TODAY", "TOM", "DAY 3"]
+        let fallbackValues = [temperature, high, low]
         let cellWidth = width / 3
         for index in 0..<3 {
             let center = x + (CGFloat(index) + 0.5) * cellWidth
-            draw(columns[index], x: center - 20, y: y + height - size * 2.8, size: max(10, size * 0.62), color: accentColor, bold: true)
-            draw(values[index], x: center - 24, y: y + height / 2 - 4, size: max(12, size * 0.9), color: style == "pixel" ? white : titleColor, bold: true)
+            let dayLabel = index < columns.count ? columns[index] : fallbackColumns[index]
+            let dayValue = index < values.count ? values[index] : fallbackValues[index]
+            draw(dayLabel, x: center - 24, y: y + height - size * 2.8, size: max(11, size * 0.68), color: accentColor, bold: true)
+            draw(dayValue, x: center - 30, y: y + height / 2 - 4, size: max(14, size * 0.96), color: style == "pixel" ? white : titleColor, bold: true)
         }
         return
     }
     if variant == "wide" {
-        draw("+4 C", x: x + 18, y: y + height / 2 - 8, size: max(20, size * 1.8), color: white, bold: true)
-        draw("PARTLY CLOUDY", x: x + width * 0.42, y: y + height / 2 + 6, size: max(12, size * 0.72), color: titleColor, bold: true)
-        draw("FEELS +2 C  HUM 72%  WIND 4 m/s", x: x + width * 0.42, y: y + height / 2 - 18, size: max(9, size * 0.48), color: secondaryColor)
-        draw("H +6 C", x: x + width - 95, y: y + height / 2 + 6, size: max(10, size * 0.56), color: accentColor, bold: true)
-        draw("L +1 C", x: x + width - 95, y: y + height / 2 - 18, size: max(10, size * 0.56), color: style == "calm" ? amber : accentColor, bold: true)
+        let wideTitleSize = max(13, size * 0.72)
+        let wideBodySize = max(14, size * 0.76)
+        let wideMetaSize = max(10, size * 0.48)
+        draw(location, x: x + 12, y: y + height - wideTitleSize - 10, size: wideTitleSize, color: titleColor, bold: true)
+        draw(temperature, x: x + 18, y: y + 18, size: max(22, size * 1.55), color: white, bold: true)
+        draw(condition, x: x + width * 0.40, y: y + 42, size: wideBodySize, color: titleColor, bold: true)
+        draw("FEELS \(feelsLike)  H \(high)  L \(low)", x: x + width * 0.40, y: y + 20, size: wideMetaSize, color: secondaryColor)
+        draw("H \(high)", x: x + width - 110, y: y + 42, size: max(12, size * 0.58), color: accentColor, bold: true)
+        draw("L \(low)", x: x + width - 110, y: y + 20, size: max(12, size * 0.58), color: style == "calm" ? amber : accentColor, bold: true)
         return
     }
-    draw("+4 C", x: x + width / 2 - 38, y: y + height / 2, size: max(20, size * 1.8), color: style == "pixel" ? white : titleColor, bold: true)
-    draw("PARTLY CLOUDY", x: x + 28, y: y + 42, size: max(10, size * 0.62), color: titleColor, bold: true)
-    draw("FEELS +2 C  H +6 C  L +1 C", x: x + 20, y: y + 20, size: max(8, size * 0.42), color: secondaryColor)
+    let padding = max(12, size * 0.42)
+    let conditionSize = max(16, size * 0.82)
+    let footerSize = max(12, size * 0.56)
+    let mainBaseline = y + height * 0.47
+    let glyphSize = min(width * 0.22, height * 0.24)
+    drawWeatherGlyph(x: x + width * 0.73, y: y + height * 0.40, size: glyphSize, color: accentColor, warm: style == "editorial" ? accentColor : amber)
+    draw(temperature, x: x + padding, y: mainBaseline, size: max(22, size * 1.35), color: style == "pixel" ? white : spec.temperature, bold: true)
+    draw(condition, x: x + padding, y: y + padding + footerSize + 12, size: conditionSize, color: titleColor, bold: true)
+    draw("FEELS \(feelsLike)  H \(high)  L \(low)", x: x + padding, y: y + padding, size: footerSize, color: secondaryColor)
 }
 
 func value(_ quote: Quote?) -> String {
