@@ -444,15 +444,20 @@ func drawWeatherModule(_ module: ImageModule) {
         let days = Array((weather?.forecast ?? []).prefix(3))
         let columns = days.enumerated().map { weatherDayLabel($0.element.date, index: $0.offset) }
         let values = days.map { weatherTemperature($0.highC) }
+        let lows = days.map { weatherTemperature($0.lowC) }
         let fallbackColumns = ["TODAY", "TOM", "DAY 3"]
         let fallbackValues = [temperature, high, low]
+        let fallbackLows = [low, low, low]
         let cellWidth = width / 3
         for index in 0..<3 {
             let center = x + (CGFloat(index) + 0.5) * cellWidth
             let dayLabel = index < columns.count ? columns[index] : fallbackColumns[index]
             let dayValue = index < values.count ? values[index] : fallbackValues[index]
+            let dayLow = index < lows.count ? lows[index] : fallbackLows[index]
             draw(dayLabel, x: center - 24, y: y + height - size * 2.8, size: max(11, size * 0.68), color: accentColor, bold: true)
-            draw(dayValue, x: center - 30, y: y + height / 2 - 4, size: max(14, size * 0.96), color: style == "pixel" ? white : titleColor, bold: true)
+            drawWeatherGlyph(x: center - min(cellWidth * 0.16, 34), y: y + height * 0.38, size: min(cellWidth * 0.32, height * 0.26), color: accentColor, warm: amber)
+            draw(dayValue, x: center - 30, y: y + height * 0.25, size: max(14, size * 0.96), color: style == "pixel" ? white : titleColor, bold: true)
+            draw(dayLow, x: center - 25, y: y + 18, size: max(11, size * 0.62), color: secondaryColor)
         }
         return
     }
@@ -470,13 +475,14 @@ func drawWeatherModule(_ module: ImageModule) {
     }
     let padding = max(12, size * 0.42)
     let conditionSize = max(16, size * 0.82)
-    let footerSize = max(12, size * 0.56)
-    let mainBaseline = y + height * 0.47
+    let footerSize = max(13, size * 0.62)
+    let mainBaseline = y + height * 0.50
     let glyphSize = min(width * 0.22, height * 0.24)
     drawWeatherGlyph(x: x + width * 0.73, y: y + height * 0.40, size: glyphSize, color: accentColor, warm: style == "editorial" ? accentColor : amber)
     draw(temperature, x: x + padding, y: mainBaseline, size: max(22, size * 1.35), color: style == "pixel" ? white : spec.temperature, bold: true)
-    draw(condition, x: x + padding, y: y + padding + footerSize + 12, size: conditionSize, color: titleColor, bold: true)
-    draw("FEELS \(feelsLike)  H \(high)  L \(low)", x: x + padding, y: y + padding, size: footerSize, color: secondaryColor)
+    draw(condition, x: x + padding, y: y + height * 0.27, size: conditionSize, color: titleColor, bold: true)
+    draw("FEELS \(feelsLike)", x: x + padding, y: y + padding, size: footerSize, color: secondaryColor)
+    draw("H \(high)  L \(low)", x: x + width * 0.52, y: y + padding, size: footerSize, color: secondaryColor)
 }
 
 func value(_ quote: Quote?) -> String {
